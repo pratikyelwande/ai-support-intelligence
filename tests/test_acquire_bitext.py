@@ -208,3 +208,14 @@ def test_counts_are_verified_on_cached_reads(hub, monkeypatch, capsys):
     hub["requests"].clear()
     assert "counts" in run(monkeypatch, capsys, status=1)["error"]
     assert hub["requests"] == []
+
+
+def test_version_one_manifest_is_pinned():
+    """Verify the checked-in contract without fetching any data."""
+    manifest = json.loads(bitext.MANIFEST.read_text())
+    assert manifest["manifest_version"] == 1
+    assert manifest["source"] == bitext.SOURCE
+    snapshot = manifest["snapshot"]
+    bitext.check_snapshot(snapshot)
+    assert snapshot["license"] == "cdla-sharing-1.0"
+    assert snapshot["counts"] == {"rows": 26872, "intents": 27}
