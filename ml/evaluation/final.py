@@ -15,11 +15,12 @@ from scipy.special import log_softmax, softmax
 from sklearn.model_selection import GroupShuffleSplit
 
 from ml.evaluation.baselines import metrics
+from ml.reports import REPORTS
 from ml.training.baselines import DATA, OUT, ROOT, SPLIT, digest, partition
 from ml.training.neural import SOURCE, IntentLSTM, encode
 
-FREEZE = ROOT / "docs/selection.v1.json"
-FINAL = ROOT / "docs/holdout.v1.json"
+FREEZE = ROOT / REPORTS / "selection.v1.json"
+FINAL = ROOT / REPORTS / "holdout.v1.json"
 PROBES = [
     "Write a sonnet about trees",
     "What is the capital of Japan?",

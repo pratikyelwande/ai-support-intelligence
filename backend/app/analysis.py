@@ -13,12 +13,13 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ml.inference.intent import ROOT, VERSION, Predictor
+from ml.reports import REPORTS
 
 from .models import Department, Prediction, Rule, Ticket
 from .schemas import PredictionView
 
 logger = logging.getLogger(__name__)
-SELECTION = json.loads((ROOT / "docs/selection.v1.json").read_text())
+SELECTION = json.loads((ROOT / REPORTS / "selection.v1.json").read_text())
 SPEC = SELECTION["models"]["distilbert"]
 SENSITIVE = {
     "delete_account",

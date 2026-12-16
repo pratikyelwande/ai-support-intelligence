@@ -6,6 +6,7 @@ from collections import Counter
 import joblib
 from sklearn.metrics import classification_report, confusion_matrix
 
+from ml.reports import REPORTS
 from ml.training.baselines import DATA, OUT, ROOT, SPLIT, digest, partition
 
 
@@ -44,7 +45,7 @@ def main() -> None:
             result["report"]["weighted avg"],
             result["top_errors"][:4],
         )
-    (ROOT / "docs/baselines.v1.json").write_text(json.dumps(meta, indent=2) + "\n")
+    (ROOT / REPORTS / "baselines.v1.json").write_text(json.dumps(meta, indent=2) + "\n")
 
 
 if __name__ == "__main__":

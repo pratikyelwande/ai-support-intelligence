@@ -137,3 +137,26 @@ Choose the highest macro F1 across all 4,035 validation records. The same valida
 DistilBERT won on validation before opening the 4,028-row holdout. It made 21 fewer holdout errors than the SVM but measured 32.1 ms median CPU latency versus 0.44 ms for SVM. Five cancellations became order changes and five invoice requests became invoice checks. At the frozen 0.70 threshold, 4,006 predictions qualified, with 22 errors (0.55%, above the validation target). Two of five unrelated prompts also passed. Keep predictions advisory. Synthetic templates and the small probe set limit generalization. Do not retune on these results.
 
 The first full transformer invocation failed before fitting because of a local variable name collision. After aliasing the cached encoder helper, all three epochs completed. LSTM stopped after eight epochs and selected epoch six. DistilBERT selected epoch three. All 39 tests passed with nine Joblib deprecation warnings. Dependency, lint, formatting, selection hash, SVG parsing and confusion matrix totals passed verification.
+
+## Local training reports
+
+To reproduce the comparison on a fresh checkout while retaining the published
+benchmarks, run the following in Bash before the baseline and full comparison
+commands above. Keep the variable set for evaluation and curve generation.
+
+```sh
+mkdir -p artifacts/reports/v1
+export USE_LOCAL_REPORTS=1
+```
+
+This changes the report directory from `docs/` to `artifacts/reports/v1/`.
+Weights still use the standard training paths. Training replaces those weights,
+so preserve any existing checkpoints separately before retraining. The final
+evaluator refuses to overwrite an existing selection or holdout report.
+
+After both local reports exist, if DistilBERT won validation, add
+`USE_LOCAL_REPORTS=1` to the private `.env` and restart the API with the
+neural or RAG dependencies. The API uses the local selection for checkpoint
+verification, calibration and routing, and serves the matching local metrics.
+The default remains the published selection. Switching back also requires
+restoring the checkpoint matching that selection.

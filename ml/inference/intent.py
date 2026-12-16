@@ -6,8 +6,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
 
+from ml.reports import LOCAL, REPORTS
+
 ROOT = Path(__file__).resolve().parents[2]
-VERSION = "distilbert-v1"
+VERSION = "distilbert-local-v1" if LOCAL else "distilbert-v1"
 
 
 @dataclass(frozen=True)
@@ -28,7 +30,7 @@ def verify(path: Path, expected: str) -> None:
 
 
 def load_model(root: Path = ROOT) -> Predictor:
-    selection = json.loads((root / "docs/selection.v1.json").read_text())
+    selection = json.loads((root / REPORTS / "selection.v1.json").read_text())
     if selection["selected"] != "distilbert":
         raise ValueError("Unexpected model")
     spec = selection["models"]["distilbert"]

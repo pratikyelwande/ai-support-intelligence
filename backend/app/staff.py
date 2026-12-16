@@ -8,6 +8,7 @@ from fastapi import APIRouter, HTTPException, Query, Request
 from sqlalchemy import func, select, update
 
 from ml.inference.intent import ROOT, VERSION
+from ml.reports import REPORTS
 
 from . import schemas as s
 from .analysis import SELECTION, SPEC, Analyzer, process
@@ -16,7 +17,7 @@ from .models import Department, Prediction, RefreshSession, Review, Rule, Ticket
 from .workflow import ticket_for, visible
 
 router = APIRouter(tags=["Staff"])
-REPORT = json.loads((ROOT / "docs/holdout.v1.json").read_text())
+REPORT = json.loads((ROOT / REPORTS / "holdout.v1.json").read_text())
 
 
 @router.post("/ai/predict")
