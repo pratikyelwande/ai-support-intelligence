@@ -21,6 +21,7 @@ uv run --locked python scripts/acquire_bitext.py
 Tests use synthetic data offline. The last command downloads the pinned CSV if absent or verifies the local copy. See the [Bitext acquisition guide](docs/DATASET.md) for license terms and verification results. Keep raw data out of Git.
 
 ## Start here
+- [Phase 4 model selection and holdout results](docs/AI.md#phase-4-full-comparison)
 - [Phase 3 baseline results and reproduction](docs/AI.md#phase-3-intent-baselines)
 - [Master development plan](PLAN.md)
 - [Codex repository instructions](AGENTS.md)

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 550" font-family="sans-serif" fill="#18324a"><rect width="960" height="550" fill="white"/>
+<text x="60" y="37" font-weight="bold">LSTM</text><path d="M60 54v160h370" stroke="#8495ab" fill="none"/>
+<text x="60.0" y="232" text-anchor="middle">1</text>
+<text x="112.85714285714286" y="232" text-anchor="middle">2</text>
+<text x="165.71428571428572" y="232" text-anchor="middle">3</text>
+<text x="218.57142857142858" y="232" text-anchor="middle">4</text>
+<text x="271.42857142857144" y="232" text-anchor="middle">5</text>
+<text x="324.2857142857143" y="232" text-anchor="middle">6</text>
+<text x="377.14285714285717" y="232" text-anchor="middle">7</text>
+<text x="430.0" y="232" text-anchor="middle">8</text>
+<polyline points="60.0,106.00367513292456 112.85714285714286,148.43739234714823 165.71428571428572,167.43113545363377 218.57142857142858,180.3087071150048 271.42857142857144,182.29371940708478 324.2857142857143,191.78752996327154 377.14285714285717,192.7085433266847 430.0,211.35269237677724" fill="none" stroke="#007e77" stroke-width="3"/>
+<polyline points="60.0,133.86829646695827 112.85714285714286,141.7636002327121 165.71428571428572,143.01360260859258 218.57142857142858,141.57728409602885 271.42857142857144,144.825816494678 324.2857142857143,144.98193107608228 377.14285714285717,143.0514092041122 430.0,143.72485223083356" fill="none" stroke="#bc4a10" stroke-width="3"/>
+<text x="54" y="218" text-anchor="end" font-size="12">0.001</text>
+<text x="54" y="178" text-anchor="end" font-size="12">0.01</text>
+<text x="54" y="138" text-anchor="end" font-size="12">0.1</text>
+<text x="54" y="98" text-anchor="end" font-size="12">1</text>
+<text x="54" y="58" text-anchor="end" font-size="12">10</text>
+<text x="520" y="37" font-weight="bold">DISTILBERT</text><path d="M520 54v160h370" stroke="#8495ab" fill="none"/>
+<text x="520.0" y="232" text-anchor="middle">1</text>
+<text x="705.0" y="232" text-anchor="middle">2</text>
+<text x="890.0" y="232" text-anchor="middle">3</text>
+<polyline points="520.0,108.76089597244379 705.0,172.5412018190372 890.0,182.55332767551386" fill="none" stroke="#007e77" stroke-width="3"/>
+<polyline points="520.0,147.93485636878574 705.0,155.74678322436367 890.0,157.21228890341337" fill="none" stroke="#bc4a10" stroke-width="3"/>
+<text x="514" y="218" text-anchor="end" font-size="12">0.001</text>
+<text x="514" y="178" text-anchor="end" font-size="12">0.01</text>
+<text x="514" y="138" text-anchor="end" font-size="12">0.1</text>
+<text x="514" y="98" text-anchor="end" font-size="12">1</text>
+<text x="514" y="58" text-anchor="end" font-size="12">10</text>
+<text x="520" y="308" font-weight="bold">LR</text><path d="M520 325v160h170" stroke="#8495ab" fill="none"/>
+<path d="M520 485l170 -160" stroke="#8495ab" stroke-dasharray="4 3"/><text x="520" y="502">0</text><text x="685" y="502">1</text><text x="504" y="335">1</text>
+<circle cx="537.7455860417401" cy="485.0" r="4" fill="#007e77"><title>1 examples</title></circle>
+<circle cx="568.0379318961699" cy="325.0" r="4" fill="#007e77"><title>1 examples</title></circle>
+<circle cx="578.9948565228866" cy="405.0" r="4" fill="#007e77"><title>2 examples</title></circle>
+<circle cx="599.7095318128834" cy="370.7142857142857" r="4" fill="#007e77"><title>7 examples</title></circle>
+<circle cx="613.6713323369376" cy="416.42857142857144" r="4" fill="#007e77"><title>7 examples</title></circle>
+<circle cx="631.2992897925503" cy="382.1428571428571" r="4" fill="#007e77"><title>14 examples</title></circle>
+<circle cx="647.8746617992024" cy="413.0" r="4" fill="#007e77"><title>20 examples</title></circle>
+<circle cx="665.3881880038812" cy="396.7241379310345" r="4" fill="#007e77"><title>29 examples</title></circle>
+<circle cx="689.6581017265876" cy="326.0134279199392" r="4" fill="#007e77"><title>3947 examples</title></circle>
+<text x="750" y="308" font-weight="bold">SVM</text><path d="M750 325v160h170" stroke="#8495ab" fill="none"/>
+<path d="M750 485l170 -160" stroke="#8495ab" stroke-dasharray="4 3"/><text x="750" y="502">0</text><text x="915" y="502">1</text><text x="734" y="335">1</text>
+<circle cx="761.6611153245051" cy="325.0" r="4" fill="#007e77"><title>1 examples</title></circle>
+<circle cx="791.9800657013972" cy="485.0" r="4" fill="#007e77"><title>1 examples</title></circle>
+<circle cx="816.4285464511438" cy="485.0" r="4" fill="#007e77"><title>1 examples</title></circle>
+<circle cx="830.0416875353194" cy="405.0" r="4" fill="#007e77"><title>4 examples</title></circle>
+<circle cx="841.626884527738" cy="360.55555555555554" r="4" fill="#007e77"><title>9 examples</title></circle>
+<circle cx="859.2357587973556" cy="378.33333333333337" r="4" fill="#007e77"><title>6 examples</title></circle>
+<circle cx="879.5311764496705" cy="389.0" r="4" fill="#007e77"><title>10 examples</title></circle>
+<circle cx="894.7798068048306" cy="368.6363636363636" r="4" fill="#007e77"><title>33 examples</title></circle>
+<circle cx="919.6399844220665" cy="326.37269745142567" r="4" fill="#007e77"><title>3963 examples</title></circle>
+<text x="60" y="308" font-weight="bold">LSTM</text><path d="M60 325v160h170" stroke="#8495ab" fill="none"/>
+<path d="M60 485l170 -160" stroke="#8495ab" stroke-dasharray="4 3"/><text x="60" y="502">0</text><text x="225" y="502">1</text><text x="44" y="335">1</text>
+<circle cx="76.19001683068008" cy="485.0" r="4" fill="#007e77"><title>1 examples</title></circle>
+<circle cx="92.65807366986823" cy="405.0" r="4" fill="#007e77"><title>2 examples</title></circle>
+<circle cx="100.85527064581812" cy="405.0" r="4" fill="#007e77"><title>2 examples</title></circle>
+<circle cx="119.85424440584626" cy="453.0" r="4" fill="#007e77"><title>5 examples</title></circle>
+<circle cx="138.51257892188335" cy="418.3333333333333" r="4" fill="#007e77"><title>12 examples</title></circle>
+<circle cx="152.90935856578318" cy="400.29411764705884" r="4" fill="#007e77"><title>17 examples</title></circle>
+<circle cx="170.7190582776388" cy="355.4761904761905" r="4" fill="#007e77"><title>21 examples</title></circle>
+<circle cx="188.38491628564867" cy="366.2903225806451" r="4" fill="#007e77"><title>31 examples</title></circle>
+<circle cx="203.57019321346786" cy="380.8730158730159" r="4" fill="#007e77"><title>63 examples</title></circle>
+<circle cx="229.3522426955428" cy="325.49561177077953" r="4" fill="#007e77"><title>3874 examples</title></circle>
+<text x="290" y="308" font-weight="bold">DISTILBERT</text><path d="M290 325v160h170" stroke="#8495ab" fill="none"/>
+<path d="M290 485l170 -160" stroke="#8495ab" stroke-dasharray="4 3"/><text x="290" y="502">0</text><text x="455" y="502">1</text><text x="274" y="335">1</text>
+<circle cx="339.4236166220019" cy="325.0" r="4" fill="#007e77"><title>1 examples</title></circle>
+<circle cx="347.63513649663344" cy="485.0" r="4" fill="#007e77"><title>4 examples</title></circle>
+<circle cx="369.8910161505338" cy="405.0" r="4" fill="#007e77"><title>2 examples</title></circle>
+<circle cx="381.29488110406027" cy="405.0" r="4" fill="#007e77"><title>6 examples</title></circle>
+<circle cx="404.06203136560003" cy="396.1111111111111" r="4" fill="#007e77"><title>9 examples</title></circle>
+<circle cx="415.89592995459077" cy="385.0" r="4" fill="#007e77"><title>8 examples</title></circle>
+<circle cx="436.67108084244126" cy="343.8235294117647" r="4" fill="#007e77"><title>17 examples</title></circle>
+<circle cx="459.75803334339764" cy="325.6832454157247" r="4" fill="#007e77"><title>3981 examples</title></circle>
+<text x="60" y="264">Log loss by epoch · <tspan fill="#007e77">Training</tspan> / <tspan fill="#bc4a10">Validation</tspan></text><text x="60" y="535">Holdout reliability · Mean confidence (x) vs. accuracy (y) per nonempty bin. Dashed line = perfect calibration.</text></svg>

@@ -7,6 +7,12 @@ dependencies = [
     "scikit-learn==1.7.2",
 ]
 
+[project.optional-dependencies]
+neural = [
+    "torch==2.8.0",
+    "transformers==4.57.3",
+]
+
 [dependency-groups]
 dev = ["pytest==9.0.3"]
 
@@ -14,3 +20,11 @@ dev = ["pytest==9.0.3"]
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "--strict-markers"
+
+[tool.uv.sources]
+torch = { index = "pytorch" }
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
