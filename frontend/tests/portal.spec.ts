@@ -95,8 +95,15 @@ test("customer, admin and agent use the real API", async ({ browser }) => {
   await expect(
     admin.getByText(manual ? "Unclassified" : "Track order").first(),
   ).toBeVisible();
+  const chart = admin.locator(".chart svg.recharts-surface");
+  await expect(chart).toBeVisible();
+  const chartWidth = () =>
+    chart.evaluate((el) => el.getBoundingClientRect().width);
+  const initialWidth = await chartWidth();
   await button(admin, "Collapse sidebar").click();
+  await expect.poll(chartWidth).toBeGreaterThan(initialWidth);
   await button(admin, "Expand sidebar").click();
+  expect(await chartWidth()).toBeCloseTo(initialWidth, 0);
   await screenshot(admin, "dashboard");
   await check(admin);
   await admin.getByRole("link", { name: "Model evaluation" }).click();

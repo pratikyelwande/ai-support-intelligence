@@ -82,6 +82,8 @@ npm audit --prefix frontend --audit-level=high
 
 The initial audit flagged the previous model stack. The revised lock pins CPU PyTorch 2.15.0, Transformers 5.27.1 and Sentence Transformers 6.3.0. A neural equivalence test exposed a changed attention interface. Using the library's mask helper and complete final block fixed it. An idle HTTP connection timed out during the first longer HTTPS benchmark. The runner now closes that probe connection before timing. Both issues were retested.
 
+The first hosted CI run caught horizontal scrolling immediately after reopening the dashboard sidebar. In two of eight local toggles the chart stayed at 1,113 pixels in a 937-pixel panel until its size observer ran. Switching the charts to native responsive sizing kept the chart within the panel on all eight repeat toggles. The browser test now checks the chart expands and returns to its original width as well as checking the page for overflow.
+
 The Python runs emitted nine Joblib warnings about deprecated NumPy shape assignment. Vite stripped two invalid optimization comments in Zod. npm warned about esbuild's install script. The uv audit command is experimental and dependency advisories can change. These checks do not constitute a security assessment. System-level unit verification could not write to `/run/systemd` in the test environment. User-mode verification passed with the local interpreter path substituted. Host service activation, public DNS, public certificates and external traffic remain untested.
 
 ## Warm response times

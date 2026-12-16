@@ -8,7 +8,6 @@ import {
   Inbox,
 } from "lucide-react";
 import {
-  ResponsiveContainer,
   BarChart,
   Bar,
   CartesianGrid,
@@ -106,40 +105,38 @@ export function Dashboard() {
           </Empty>
         ) : (
           <div className="chart mt-6">
-            <ResponsiveContainer
+            <BarChart
+              responsive
               width="100%"
               height={Math.max(data.length * 52, 115)}
+              layout="vertical"
+              data={data}
+              margin={{ right: 28, left: 4 }}
             >
-              <BarChart
-                layout="vertical"
-                data={data}
-                margin={{ right: 28, left: 4 }}
-              >
-                <CartesianGrid horizontal={false} stroke="var(--line)" />
-                <XAxis
-                  type="number"
-                  allowDecimals={false}
-                  tickLine={false}
-                  axisLine={false}
-                />
-                <YAxis
-                  type="category"
-                  interval={0}
-                  width={135}
-                  dataKey="label"
-                  tick={{ fontSize: 11 }}
-                  tickLine={false}
-                  axisLine={false}
-                />
-                <Bar
-                  dataKey="count"
-                  fill="var(--chart)"
-                  barSize={18}
-                  radius={[0, 5, 5, 0]}
-                  label={{ position: "right", fill: "var(--ink)" }}
-                />
-              </BarChart>
-            </ResponsiveContainer>
+              <CartesianGrid horizontal={false} stroke="var(--line)" />
+              <XAxis
+                type="number"
+                allowDecimals={false}
+                tickLine={false}
+                axisLine={false}
+              />
+              <YAxis
+                type="category"
+                interval={0}
+                width={135}
+                dataKey="label"
+                tick={{ fontSize: 11 }}
+                tickLine={false}
+                axisLine={false}
+              />
+              <Bar
+                dataKey="count"
+                fill="var(--chart)"
+                barSize={18}
+                radius={[0, 5, 5, 0]}
+                label={{ position: "right", fill: "var(--ink)" }}
+              />
+            </BarChart>
             <ul className="sr-only">
               {data.map((d) => (
                 <li key={d.label}>
@@ -287,32 +284,35 @@ export function Models() {
               <>
                 <h3>Loss by epoch</h3>
                 <div className="chart">
-                  <ResponsiveContainer width="100%" height={230}>
-                    <LineChart data={val.artifact.history}>
-                      <CartesianGrid stroke="var(--line)" />
-                      <XAxis dataKey="epoch" />
-                      <YAxis width={42} />
-                      <Legend />
-                      <Tooltip
-                        contentStyle={{
-                          background: "var(--panel)",
-                          borderColor: "var(--line)",
-                        }}
-                      />
-                      <Line
-                        name="Training"
-                        dataKey="train_loss"
-                        stroke="var(--chart)"
-                        strokeWidth={2}
-                      />
-                      <Line
-                        name="Validation"
-                        dataKey="validation_loss"
-                        stroke="var(--orange)"
-                        strokeWidth={2}
-                      />
-                    </LineChart>
-                  </ResponsiveContainer>
+                  <LineChart
+                    responsive
+                    width="100%"
+                    height={230}
+                    data={val.artifact.history}
+                  >
+                    <CartesianGrid stroke="var(--line)" />
+                    <XAxis dataKey="epoch" />
+                    <YAxis width={42} />
+                    <Legend />
+                    <Tooltip
+                      contentStyle={{
+                        background: "var(--panel)",
+                        borderColor: "var(--line)",
+                      }}
+                    />
+                    <Line
+                      name="Training"
+                      dataKey="train_loss"
+                      stroke="var(--chart)"
+                      strokeWidth={2}
+                    />
+                    <Line
+                      name="Validation"
+                      dataKey="validation_loss"
+                      stroke="var(--orange)"
+                      strokeWidth={2}
+                    />
+                  </LineChart>
                 </div>
               </>
             )}
