@@ -4,6 +4,8 @@ Use [FastAPI's interactive API docs](http://127.0.0.1:8000/docs) after starting 
 
 ## Run locally
 
+For the React app and a smaller installation without neural dependencies, use the [PC quick start](../README.md#run-the-app-on-your-pc). The commands here include the neural dependencies.
+
 Install Git, Python 3.12, [uv](https://docs.astral.sh/uv/) and PostgreSQL. Create an empty database named `support` with pgAdmin or `createdb support`. Use a local development role with permission to create tables. In the repository root, run these commands in PowerShell or a Unix shell.
 
 ```sh
@@ -27,6 +29,13 @@ The [inference loader](../ml/inference/intent.py) verifies the selected v1 weigh
 
 - `artifacts/neural/v1/full/distilbert/best.pt` is the selected fine-tuned checkpoint. Its SHA-256 is `c0bb731f67739fa74e45f540be1229ecf129940f0977eeb9535720bc0b498ad5`.
 - `.cache/distil/` must contain `config.json`, `tokenizer.json`, `tokenizer_config.json` and `vocab.txt` from the [pinned model revision](AI.md#phase-4-cpu-smoke-experiments).
+
+After restoring the files, stop the lightweight API and restart it from the repository root with the neural extra. Leave the database and `.env` in place.
+
+```sh
+uv sync --locked --extra neural --python 3.12
+uv run --locked --extra neural --env-file .env uvicorn backend.app.main:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log
+```
 
 The weights are excluded from Git. A fresh clone needs a trusted copy or a matching [Phase 4 training run](AI.md#phase-4-full-comparison). A retrained checkpoint can differ. Validate any replacement as a separate release with its own selection manifest. Preserve the frozen comparison and its original environment at commit `94848e1`. The backend adds dependencies to the lockfile.
 

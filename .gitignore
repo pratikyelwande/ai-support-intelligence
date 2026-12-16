@@ -24,3 +24,10 @@ Bitext*.csv
 *.safetensors
 *.pt
 *.joblib
+
+# Frontend tooling
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+*.tsbuildinfo
