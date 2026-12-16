@@ -2,7 +2,7 @@
 
 An e-commerce support platform in development for ticket classification, sentiment analysis, routing, retrieval-augmented response drafting and human review.
 
-**Phase 1 is complete.** The pinned Bitext CSV passed verification with 26,872 rows and 27 intents. Phase 2 has not started.
+**Phase 1 is complete.** The pinned Bitext CSV passed verification with 26,872 rows and 27 intents. [Phase 2 split verification](docs/AI.md#phase-2-reproduction) is available.
 
 Repository: `ai-support-intelligence`. Application: Support Intelligence AI.
 
@@ -21,6 +21,7 @@ uv run --locked python scripts/acquire_bitext.py
 Tests use synthetic data offline. The last command downloads the pinned CSV if absent or verifies the local copy. See the [Bitext acquisition guide](docs/DATASET.md) for license terms and verification results. Keep raw data out of Git.
 
 ## Start here
+- [Phase 3 baseline results and reproduction](docs/AI.md#phase-3-intent-baselines)
 - [Master development plan](PLAN.md)
 - [Codex repository instructions](AGENTS.md)
 - [Architecture, API and data model](docs/ARCHITECTURE.md)
