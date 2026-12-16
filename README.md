@@ -2,7 +2,7 @@
 
 An e-commerce support platform in development for ticket classification, sentiment analysis, routing, retrieval-augmented response drafting and human review.
 
-**Phase 1 is complete.** The pinned Bitext CSV passed verification with 26,872 rows and 27 intents. [Phase 2 split verification](docs/AI.md#phase-2-reproduction) is available.
+**Phase 5A** implements the [FastAPI and PostgreSQL backend](docs/BACKEND.md). Customers can submit and track tickets. Agents review predictions from the [selected DistilBERT model](docs/AI.md#phase-4-full-comparison) and approve replies. The React UI and retrieval-based drafting are future milestones.
 
 Repository: `ai-support-intelligence`. Application: Support Intelligence AI.
 
@@ -18,9 +18,11 @@ uv run --locked pytest -q
 uv run --locked python scripts/acquire_bitext.py
 ```
 
-Tests use synthetic data offline. The last command downloads the pinned CSV if absent or verifies the local copy. See the [Bitext acquisition guide](docs/DATASET.md) for license terms and verification results. Keep raw data out of Git.
+Default tests run offline after dependency installation. The last command downloads the pinned CSV if absent or verifies the local copy. See the [Bitext acquisition guide](docs/DATASET.md) for license terms and verification results. Keep raw data out of Git.
 
 ## Start here
+- [Run the API and verify the ticket workflow](docs/BACKEND.md)
+- [Phase 2 split verification](docs/AI.md#phase-2-reproduction)
 - [Phase 4 model selection and holdout results](docs/AI.md#phase-4-full-comparison)
 - [Phase 3 baseline results and reproduction](docs/AI.md#phase-3-intent-baselines)
 - [Master development plan](PLAN.md)

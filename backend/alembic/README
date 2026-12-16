@@ -1,0 +1,3 @@
+Run migrations from the repository root. See docs/BACKEND.md for the connection
+settings, upgrade and test procedure. The initial downgrade removes all ticket
+tables and their contents. Use a disposable database for rollback testing.

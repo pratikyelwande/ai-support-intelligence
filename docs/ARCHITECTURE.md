@@ -1,5 +1,7 @@
 # Backend, database and architecture
 
+For the implemented Phase 5A routes, access rules, model files and database setup, see the [backend guide](BACKEND.md). The full design below includes future React and retrieval features.
+
 ```mermaid
 flowchart TD
   UI[React customer and staff portals] --> API[FastAPI routes]
