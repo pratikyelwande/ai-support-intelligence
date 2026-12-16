@@ -21,6 +21,7 @@ from .models import (
     Ticket,
     User,
 )
+from .responses import verify_draft
 from .workflow import detail, in_review, mutable, save, ticket_for, visible
 
 router = APIRouter(prefix="/tickets", tags=["Tickets"])
@@ -247,6 +248,7 @@ def decide(
     item.reviewer_id = user.id
     item.reviewed_at = datetime.now(UTC)
     if approved:
+        verify_draft(db, item)
         db.add(
             Message(
                 ticket_id=ticket_id,

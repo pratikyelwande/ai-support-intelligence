@@ -4,9 +4,11 @@ from datetime import datetime
 from typing import Annotated, ClassVar
 
 from sqlalchemy import (
+    JSON,
     CheckConstraint,
     DateTime,
     ForeignKey,
+    ForeignKeyConstraint,
     Index,
     String,
     UniqueConstraint,
@@ -131,6 +133,7 @@ class Draft(Base):
     ticket_id: Mapped[int] = mapped_column(ForeignKey("tickets.id"), index=True)
     author_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
     body: Mapped[str]
+    evidence: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     status: Mapped[str] = mapped_column(default="pending")
     reviewer_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
     reviewed_at: Mapped[datetime | None]
@@ -158,3 +161,51 @@ class Feedback(Base):
     rating: Mapped[int]
     comments: Mapped[str | None]
     created_at: Mapped[Created]
+
+
+class KnowledgeState(Base):
+    """Serialize corpus mutations. Only publish a rebuild for the revision it read."""
+
+    __tablename__ = "knowledge_state"
+    __table_args__ = (CheckConstraint("id = 1"),)
+    id: Mapped[Id]
+    revision: Mapped[int]
+    indexed_revision: Mapped[int | None]
+    index_id: Mapped[str | None]
+    encoder: Mapped[str | None]
+
+
+class Document(Base):
+    __tablename__ = "knowledge_documents"
+    id: Mapped[Id]
+    version: Mapped[int] = mapped_column(default=1)
+    active: Mapped[bool] = mapped_column(default=True)
+    updated_at: Mapped[Updated]
+
+
+class Policy(Base):
+    __tablename__ = "knowledge_versions"
+    document_id: Mapped[int] = mapped_column(
+        ForeignKey("knowledge_documents.id"), primary_key=True
+    )
+    version: Mapped[int] = mapped_column(primary_key=True)
+    title: Mapped[str] = mapped_column(String(120))
+    category: Mapped[str] = mapped_column(String(60))
+    content: Mapped[str]
+    author_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[Created]
+
+
+class Chunk(Base):
+    __tablename__ = "knowledge_chunks"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["document_id", "version"],
+            ["knowledge_versions.document_id", "knowledge_versions.version"],
+        ),
+    )
+    document_id: Mapped[int] = mapped_column(primary_key=True)
+    version: Mapped[int] = mapped_column(primary_key=True)
+    ordinal: Mapped[int] = mapped_column(primary_key=True)
+    text: Mapped[str]
+    vector: Mapped[bytes]

@@ -1,8 +1,8 @@
 # AI-Powered Customer Support Automation & Ticket Intelligence
 
-An e-commerce support platform in development for ticket classification, sentiment analysis, routing, retrieval-augmented response drafting and human review.
+An e-commerce support app with [React](docs/WEB.md), [FastAPI and PostgreSQL](docs/BACKEND.md), intent classification and human-reviewed replies.
 
-**Phase 5B** connects a [React customer portal and staff workspace](docs/WEB.md) to the [Phase 5A FastAPI and PostgreSQL backend](docs/BACKEND.md). Customers can track requests and give feedback. Staff can review intent predictions, route tickets and approve replies. Admins can manage users and compare four models. Retrieval-based drafting is a future milestone.
+**Phase 6 adds [local policy search and cited drafts](docs/RAG.md).** Administrators maintain versioned policies and rebuild the FAISS index. Agents can test a question, review the passages and edit, reject or approve a draft. A local language model selects a passage to quote. A customer sees a reply only after staff approval.
 
 ## Run the app on your PC
 
@@ -10,10 +10,10 @@ Install Git, [uv](https://docs.astral.sh/uv/), Node.js 22.12 or newer with npm, 
 
 ### Terminal 1 · API
 
-The frontend branch includes the backend. Clone it once and run the following commands.
+The Phase 6 branch includes the backend and frontend. Start with the base app, then [enable the optional local models](docs/RAG.md#enable-local-search). If you already have a Phase 5 checkout, [update it in place](docs/RAG.md#upgrade-from-phase-5).
 
 ```sh
-git clone --branch phase-5b-frontend https://github.com/pratikyelwande/ai-support-intelligence.git
+git clone --branch phase-6-rag https://github.com/pratikyelwande/ai-support-intelligence.git
 cd ai-support-intelligence
 uv run --no-project --python 3.12 python scripts/init_env.py
 uv sync --locked --python 3.12
@@ -38,7 +38,7 @@ npm run dev
 
 Open [the app](http://127.0.0.1:5173) and sign in as the administrator or create a customer account. The frontend needs no `.env`. Use `npm run dev` on subsequent starts and repeat `npm ci` after dependency changes.
 
-**A fresh clone runs with manual triage.** Git excludes the dataset, database, trained checkpoint and tokenizer. Without the model, tickets go to Support and `/ready` returns 503. You can still [test the full manual workflow](docs/WEB.md#try-a-ticket). To enable automatic predictions, follow [the model restoration and neural startup instructions](docs/BACKEND.md#model-files-and-readiness). No training is required to use the web app.
+**A fresh clone runs with manual triage.** Policy search works independently of ticket classification once enabled. Git excludes the dataset, database, trained checkpoint and tokenizer. Without the model, tickets go to Support and `/ready` returns 503. You can still [test the full manual workflow](docs/WEB.md#try-a-ticket). To enable automatic predictions, follow [the model restoration and neural startup instructions](docs/BACKEND.md#model-files-and-readiness). No training is required to use the web app.
 
 ## Phase 1 quick start
 
@@ -55,6 +55,7 @@ uv run --locked python scripts/acquire_bitext.py
 Default tests run offline after dependency installation. The last command downloads the pinned CSV if absent or verifies the local copy. See the [Bitext acquisition guide](docs/DATASET.md) for license terms and verification results. Keep raw data out of Git.
 
 ## Start here
+- [Phase 6 policy setup, search and evaluation](docs/RAG.md)
 - [Use and test the React application](docs/WEB.md)
 - [Run the API and verify the ticket workflow](docs/BACKEND.md)
 - [Phase 2 split verification](docs/AI.md#phase-2-reproduction)

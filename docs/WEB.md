@@ -1,4 +1,4 @@
-# Phase 5B · Support Intelligence web app
+# Support Intelligence web app
 
 Use the [local setup guide](../README.md#run-the-app-on-your-pc) to start PostgreSQL, FastAPI and Vite. Sign in at [127.0.0.1:5173](http://127.0.0.1:5173). This is a local development setup.
 
@@ -18,7 +18,7 @@ Use synthetic details. The app does not query an actual order system. Never clai
 - The staff queue supports search, status, priority, intent, sort order and pagination. Returning from a ticket restores the filters. Agents claim eligible tickets and can change priority or escalate. Admins can assign or transfer work, retry eligible failed analyses, add departments and agents, change routing and disable or re-enable accounts.
 - **Overview** shows visible ticket counts and shares by status, plus up to seven frequent intents. Counts combine priorities. The server uses the reviewed intent where available, then the prediction. Tickets without either label appear as unclassified. The dashboard and open ticket views refresh every 30 seconds while active. The two dashboard requests can capture slightly different moments during updates.
 - **Model evaluation** shows the [frozen Phase 4 comparison](AI.md#phase-4-full-comparison) from the API. It uses holdout classification and calibration metrics and the validation report for threshold, CPU latency, file size and available learning curves. The selected model is identified by validation macro F1. These measurements remain available when the local model is offline. Use [readiness](http://127.0.0.1:8000/ready) to check live inference.
-- Responses are written and approved by humans. Sentiment, response-time trends, draft acceptance rates, knowledge indexing and retrieval-based generation remain outside this implementation. The [frontend specification](FRONTEND.md) covers the longer-term design.
+- Staff can write replies or [request cited policy drafts](RAG.md). The **Playground** is for agents and admins. **Knowledge base** is admin-only. Every reply needs human approval. Sentiment, response-time trends and draft acceptance rates are still planned. The [frontend specification](FRONTEND.md) covers the longer-term design.
 
 ## Environment and sessions
 
@@ -45,13 +45,16 @@ Playwright starts Vite on port 5176. You can supply `CHROMIUM_PATH` for an exist
 | Variable | Use |
 | --- | --- |
 | `E2E_ADMIN_EMAIL` and `E2E_ADMIN_PASSWORD` | Isolated administrator credentials. Without both, the workflow test skips. |
+| `E2E_RAG` | Set to `1` with the local RAG models enabled and a disposable library to test indexing, the playground, citations, rejection and approval. |
 | `E2E_MANUAL` | Set to `1` for a fresh clone without model weights. Leave unset for the verified model. |
 | `SUPPORT_API_ORIGIN` | Optional API address if the port differs from 8000. |
 | `REUSE_VITE` | Set to `1` only when an existing local Vite server on port 5176 already targets the disposable API. |
 
 For a compiled build check, run `npx vite preview --host 127.0.0.1 --port 5176 --strictPort` after the build, with the test API origin set in that shell. Set `REUSE_VITE=1` in the Playwright shell. Discard the test database and temporary credentials after testing.
 
-### Recorded results
+### Phase 5B results
+
+For current runs, see [Phase 6 verification](RAG.md#verification).
 
 Verified on Linux with Node.js 24.22.3, npm 11.19.1, Chromium 156, Python 3.12 and PostgreSQL 16.2. The tests used dedicated local PostgreSQL storage. The default API port was occupied, so the browser checks used ports 8756 and 8757 via `SUPPORT_API_ORIGIN`.
 

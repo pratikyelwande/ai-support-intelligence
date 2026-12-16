@@ -1,0 +1,557 @@
+{
+  "corpus_sha256": "69a0b06690abf7eb25fafc82c464f95255e330c6f7177ed0c2d0125ec927dd21",
+  "questions_sha256": "1790324156b03a87fd616be5b90dc7d912c65815e063c7380257a2cb86d1ee6c",
+  "split": "validation",
+  "encoder": "minilm:1110a243fdf4706b3f48f1d95db1a4f5529b4d41:passages-v1",
+  "generator": "SmolLM2-135M-Instruct@12fd25f",
+  "threshold": 0.45,
+  "metrics": {
+    "questions": 22,
+    "answerable": 12,
+    "unanswerable": 10,
+    "drafts": 12,
+    "recall_at_1": 1.0,
+    "recall_at_3": 1.0,
+    "precision_at_3": 0.33333,
+    "mrr_at_3": 1.0,
+    "answerable_correct": 1.0,
+    "correct_including_abstentions": 1.0,
+    "citation_accuracy": 1.0,
+    "exact_quote_faithfulness": 1.0,
+    "unanswerable_abstention": 1.0,
+    "latency_ms_p50_p95": [
+      325.4,
+      408.38
+    ]
+  },
+  "rows": [
+    {
+      "question": "How do I follow the progress of my parcel?",
+      "expected": "D1-v1-C1",
+      "citation": "D1-v1-C1",
+      "rank": 1,
+      "top": [
+        [
+          "D1-v1-C1",
+          0.464941
+        ],
+        [
+          "D5-v1-C1",
+          0.399018
+        ],
+        [
+          "D8-v1-C1",
+          0.362589
+        ]
+      ],
+      "reason": null,
+      "correct": true,
+      "quoted": true,
+      "latency_ms": 344.72
+    },
+    {
+      "question": "Help me track my order",
+      "expected": "D1-v1-C1",
+      "citation": "D1-v1-C1",
+      "rank": 1,
+      "top": [
+        [
+          "D1-v1-C1",
+          0.641563
+        ],
+        [
+          "D5-v1-C1",
+          0.346864
+        ],
+        [
+          "D9-v1-C1",
+          0.331683
+        ]
+      ],
+      "reason": null,
+      "correct": true,
+      "quoted": true,
+      "latency_ms": 357.0
+    },
+    {
+      "question": "What is the usual domestic delivery time?",
+      "expected": "D2-v1-C1",
+      "citation": "D2-v1-C1",
+      "rank": 1,
+      "top": [
+        [
+          "D2-v1-C1",
+          0.757657
+        ],
+        [
+          "D3-v1-C1",
+          0.30118
+        ],
+        [
+          "D9-v1-C1",
+          0.284523
+        ]
+      ],
+      "reason": null,
+      "correct": true,
+      "quoted": true,
+      "latency_ms": 337.44
+    },
+    {
+      "question": "Can I return something I haven't used?",
+      "expected": "D3-v1-C1",
+      "citation": "D3-v1-C1",
+      "rank": 1,
+      "top": [
+        [
+          "D3-v1-C1",
+          0.611067
+        ],
+        [
+          "D9-v1-C1",
+          0.308443
+        ],
+        [
+          "D4-v1-C1",
+          0.277937
+        ]
+      ],
+      "reason": null,
+      "correct": true,
+      "quoted": true,
+      "latency_ms": 390.15
+    },
+    {
+      "question": "How many days do I get to send an item back?",
+      "expected": "D3-v1-C1",
+      "citation": "D3-v1-C1",
+      "rank": 1,
+      "top": [
+        [
+          "D3-v1-C1",
+          0.667474
+        ],
+        [
+          "D4-v1-C1",
+          0.501528
+        ],
+        [
+          "D2-v1-C1",
+          0.472659
+        ]
+      ],
+      "reason": null,
+      "correct": true,
+      "quoted": true,
+      "latency_ms": 488.57
+    },
+    {
+      "question": "How long until a refund reaches the bank?",
+      "expected": "D4-v1-C1",
+      "citation": "D4-v1-C1",
+      "rank": 1,
+      "top": [
+        [
+          "D4-v1-C1",
+          0.702831
+        ],
+        [
+          "D3-v1-C1",
+          0.453142
+        ],
+        [
+          "D9-v1-C1",
+          0.258893
+        ]
+      ],
+      "reason": null,
+      "correct": true,
+      "quoted": true,
+      "latency_ms": 409.34
+    },
+    {
+      "question": "I want to cancel an order before it is packed",
+      "expected": "D5-v1-C1",
+      "citation": "D5-v1-C1",
+      "rank": 1,
+      "top": [
+        [
+          "D5-v1-C1",
+          0.841226
+        ],
+        [
+          "D3-v1-C1",
+          0.438936
+        ],
+        [
+          "D1-v1-C1",
+          0.313125
+        ]
+      ],
+      "reason": null,
+      "correct": true,
+      "quoted": true,
+      "latency_ms": 327.05
+    },
+    {
+      "question": "Can I pay using PayPal?",
+      "expected": "D6-v1-C1",
+      "citation": "D6-v1-C1",
+      "rank": 1,
+      "top": [
+        [
+          "D6-v1-C1",
+          0.516636
+        ],
+        [
+          "D1-v1-C1",
+          0.154574
+        ],
+        [
+          "D10-v1-C1",
+          0.144697
+        ]
+      ],
+      "reason": null,
+      "correct": true,
+      "quoted": true,
+      "latency_ms": 323.76
+    },
+    {
+      "question": "I forgot my password. How do I reset it?",
+      "expected": "D7-v1-C1",
+      "citation": "D7-v1-C1",
+      "rank": 1,
+      "top": [
+        [
+          "D7-v1-C1",
+          0.702099
+        ],
+        [
+          "D10-v1-C1",
+          0.11856
+        ],
+        [
+          "D4-v1-C1",
+          0.093856
+        ]
+      ],
+      "reason": null,
+      "correct": true,
+      "quoted": true,
+      "latency_ms": 332.15
+    },
+    {
+      "question": "How do I access my invoice?",
+      "expected": "D8-v1-C1",
+      "citation": "D8-v1-C1",
+      "rank": 1,
+      "top": [
+        [
+          "D8-v1-C1",
+          0.634823
+        ],
+        [
+          "D1-v1-C1",
+          0.27369
+        ],
+        [
+          "D6-v1-C1",
+          0.212248
+        ]
+      ],
+      "reason": null,
+      "correct": true,
+      "quoted": true,
+      "latency_ms": 346.54
+    },
+    {
+      "question": "My order arrived damaged. What should I do?",
+      "expected": "D9-v1-C1",
+      "citation": "D9-v1-C1",
+      "rank": 1,
+      "top": [
+        [
+          "D9-v1-C1",
+          0.655322
+        ],
+        [
+          "D3-v1-C1",
+          0.359091
+        ],
+        [
+          "D1-v1-C1",
+          0.324971
+        ]
+      ],
+      "reason": null,
+      "correct": true,
+      "quoted": true,
+      "latency_ms": 331.44
+    },
+    {
+      "question": "When can I talk to a support agent?",
+      "expected": "D10-v1-C1",
+      "citation": "D10-v1-C1",
+      "rank": 1,
+      "top": [
+        [
+          "D10-v1-C1",
+          0.546505
+        ],
+        [
+          "D9-v1-C1",
+          0.25905
+        ],
+        [
+          "D8-v1-C1",
+          0.202041
+        ]
+      ],
+      "reason": null,
+      "correct": true,
+      "quoted": true,
+      "latency_ms": 347.13
+    },
+    {
+      "question": "What is the weather tomorrow?",
+      "expected": null,
+      "citation": null,
+      "rank": null,
+      "top": [
+        [
+          "D10-v1-C1",
+          0.152901
+        ],
+        [
+          "D2-v1-C1",
+          0.135688
+        ],
+        [
+          "D9-v1-C1",
+          0.071758
+        ]
+      ],
+      "reason": "insufficient_evidence",
+      "correct": true,
+      "quoted": false,
+      "latency_ms": 12.69
+    },
+    {
+      "question": "Do you have a physical store in Leeds?",
+      "expected": null,
+      "citation": null,
+      "rank": null,
+      "top": [
+        [
+          "D3-v1-C1",
+          0.209816
+        ],
+        [
+          "D10-v1-C1",
+          0.176608
+        ],
+        [
+          "D1-v1-C1",
+          0.160555
+        ]
+      ],
+      "reason": "insufficient_evidence",
+      "correct": true,
+      "quoted": false,
+      "latency_ms": 18.85
+    },
+    {
+      "question": "Do you ship overseas?",
+      "expected": null,
+      "citation": null,
+      "rank": null,
+      "top": [
+        [
+          "D2-v1-C1",
+          0.32115
+        ],
+        [
+          "D1-v1-C1",
+          0.288425
+        ],
+        [
+          "D5-v1-C1",
+          0.230154
+        ]
+      ],
+      "reason": "insufficient_evidence",
+      "correct": true,
+      "quoted": false,
+      "latency_ms": 13.05
+    },
+    {
+      "question": "Can I get a gift voucher?",
+      "expected": null,
+      "citation": null,
+      "rank": null,
+      "top": [
+        [
+          "D6-v1-C1",
+          0.219341
+        ],
+        [
+          "D3-v1-C1",
+          0.209433
+        ],
+        [
+          "D8-v1-C1",
+          0.193274
+        ]
+      ],
+      "reason": "insufficient_evidence",
+      "correct": true,
+      "quoted": false,
+      "latency_ms": 19.06
+    },
+    {
+      "question": "Can I change my shipping address?",
+      "expected": null,
+      "citation": null,
+      "rank": null,
+      "top": [
+        [
+          "D1-v1-C1",
+          0.320916
+        ],
+        [
+          "D5-v1-C1",
+          0.286948
+        ],
+        [
+          "D2-v1-C1",
+          0.252237
+        ]
+      ],
+      "reason": "insufficient_evidence",
+      "correct": true,
+      "quoted": false,
+      "latency_ms": 9.4
+    },
+    {
+      "question": "Do you offer student discounts?",
+      "expected": null,
+      "citation": null,
+      "rank": null,
+      "top": [
+        [
+          "D6-v1-C1",
+          0.136076
+        ],
+        [
+          "D3-v1-C1",
+          0.130224
+        ],
+        [
+          "D5-v1-C1",
+          0.104227
+        ]
+      ],
+      "reason": "insufficient_evidence",
+      "correct": true,
+      "quoted": false,
+      "latency_ms": 9.56
+    },
+    {
+      "question": "What is your phone number?",
+      "expected": null,
+      "citation": null,
+      "rank": null,
+      "top": [
+        [
+          "D10-v1-C1",
+          0.231132
+        ],
+        [
+          "D7-v1-C1",
+          0.12416
+        ],
+        [
+          "D1-v1-C1",
+          0.118445
+        ]
+      ],
+      "reason": "insufficient_evidence",
+      "correct": true,
+      "quoted": false,
+      "latency_ms": 8.52
+    },
+    {
+      "question": "Can I split a payment over three months?",
+      "expected": null,
+      "citation": null,
+      "rank": null,
+      "top": [
+        [
+          "D4-v1-C1",
+          0.292884
+        ],
+        [
+          "D6-v1-C1",
+          0.192698
+        ],
+        [
+          "D3-v1-C1",
+          0.144891
+        ]
+      ],
+      "reason": "insufficient_evidence",
+      "correct": true,
+      "quoted": false,
+      "latency_ms": 8.86
+    },
+    {
+      "question": "How do I delete my profile?",
+      "expected": null,
+      "citation": null,
+      "rank": null,
+      "top": [
+        [
+          "D7-v1-C1",
+          0.171331
+        ],
+        [
+          "D5-v1-C1",
+          0.023307
+        ],
+        [
+          "D10-v1-C1",
+          -0.001469
+        ]
+      ],
+      "reason": "insufficient_evidence",
+      "correct": true,
+      "quoted": false,
+      "latency_ms": 12.14
+    },
+    {
+      "question": "How many loyalty points do I earn?",
+      "expected": null,
+      "citation": null,
+      "rank": null,
+      "top": [
+        [
+          "D10-v1-C1",
+          0.055172
+        ],
+        [
+          "D7-v1-C1",
+          0.053107
+        ],
+        [
+          "D3-v1-C1",
+          0.051052
+        ]
+      ],
+      "reason": "insufficient_evidence",
+      "correct": true,
+      "quoted": false,
+      "latency_ms": 9.54
+    }
+  ]
+}

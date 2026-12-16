@@ -1,0 +1,52 @@
+[
+  {
+    "title": "Tracking a shipment",
+    "category": "Shipping",
+    "content": "To track an order, open Orders, choose the purchase and select Track package. The shipping confirmation email also contains a tracking link. Tracking appears after the carrier scans the parcel."
+  },
+  {
+    "title": "Standard delivery times",
+    "category": "Shipping",
+    "content": "Standard domestic shipping usually takes three to five business days after dispatch. Weekends and public holidays do not count. Delivery dates are estimates."
+  },
+  {
+    "title": "Return eligibility and window",
+    "category": "Returns",
+    "content": "Unused items in their original packaging can be returned within 30 days of delivery. To start a return, open Orders, select the item and choose Request a return. Final sale items are excluded."
+  },
+  {
+    "title": "Refund method and timing",
+    "category": "Refunds",
+    "content": "After a return passes inspection and a refund is approved, the refund goes to the original payment method. Banks usually take five to ten business days to post the credit."
+  },
+  {
+    "title": "Cancelling an order",
+    "category": "Orders",
+    "content": "To request cancellation before packing begins, open Orders and select Cancel order. Once packing starts, cancellation is unavailable. Eligible items can be returned after delivery."
+  },
+  {
+    "title": "Accepted payment methods",
+    "category": "Payments",
+    "content": "Checkout accepts Visa, Mastercard and PayPal. Cash on delivery and bank transfers are unavailable. Enter payment details only on the secure checkout page."
+  },
+  {
+    "title": "Resetting a forgotten password",
+    "category": "Account",
+    "content": "To reset a forgotten password, choose Forgot password on the sign-in screen and enter the email linked to your account. The reset link expires in 20 minutes. Never share passwords or verification codes with support."
+  },
+  {
+    "title": "Download an invoice",
+    "category": "FAQ",
+    "content": "To get a PDF invoice, sign in, open Orders, choose a completed purchase and select Download invoice. Invoices become available after dispatch."
+  },
+  {
+    "title": "Damaged item reports",
+    "category": "Returns",
+    "content": "If an item arrives broken, report the damage within seven days of delivery through Help in Orders. Include photos of the product and its packaging for review."
+  },
+  {
+    "title": "Contact support hours",
+    "category": "FAQ",
+    "content": "Live chat support is open Monday through Friday from 09:00 to 17:00 UTC. Tickets can be submitted at any time through the customer portal."
+  }
+]

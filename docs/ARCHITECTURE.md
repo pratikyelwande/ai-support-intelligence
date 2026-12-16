@@ -1,6 +1,6 @@
 # Backend, database and architecture
 
-For the implemented Phase 5A routes, access rules, model files and database setup, see the [backend guide](BACKEND.md). The full design below includes future React and retrieval features.
+For the implemented Phase 5A routes, access rules, model files and database setup, see the [backend guide](BACKEND.md). See the [web app](WEB.md) and [Phase 6 guide](RAG.md) for the React features, index consistency rules, draft storage and current retrieval API. The design below also includes planned features.
 
 ```mermaid
 flowchart TD
@@ -29,10 +29,12 @@ Customer: own tickets, messages and feedback. Agent: authorized/assigned tickets
 | POST | /tickets/{id}/messages | Add message |
 | POST | /tickets/{id}/assign, /resolve, /escalate, /feedback | Workflow (each suffix under ticket ID) |
 | POST | /tickets/{id}/drafts/{draft_id}/approve or /reject | Review draft |
-| POST | /ai/predict, /ai/sentiment, /ai/respond, /ai/similar-tickets | Authorized AI tools |
+| POST | /ai/predict | Staff intent prediction |
 | GET, POST | /knowledge | List/create documents |
 | GET, PATCH, DELETE | /knowledge/{id} | Read/update/deactivate |
 | POST | /knowledge/reindex | Authorized index rebuild |
+| GET, POST | /knowledge/status, /knowledge/examples | Staff index status and admin sample policy import, respectively |
+| POST | /ai/playground, /ai/respond | Staff preview or private ticket draft |
 | GET | /analytics/overview, /analytics/tickets | Aggregated stats |
 | GET | /models, /models/{id}/metrics, /evaluation/results | Model reports |
 | GET | /health, /ready (root) | Liveness/readiness |

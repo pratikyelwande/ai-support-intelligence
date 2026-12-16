@@ -919,3 +919,57 @@ summary {
     transition: none !important;
   }
 }
+.policy-source {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 16px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.policy-source.cited {
+  border-left: 4px solid var(--accent);
+}
+.policy-source p {
+  margin-top: 6px;
+}
+.policy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  width: 100%;
+  gap: 16px;
+  padding: 15px 6px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.policy-row:hover {
+  background: var(--canvas);
+}
+.policy-row strong {
+  color: var(--accent);
+}
+@media (min-width: 901px) {
+  .sidebar {
+    overflow-y: auto;
+  }
+}
+@media (max-width: 680px) {
+  nav:has(a:nth-child(5)) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+  }
+  nav:has(a:nth-child(5)) a {
+    padding: 5px 2px;
+    font-size: 11px;
+  }
+  .workspace:has(nav a:nth-child(5)) .content {
+    padding-bottom: 160px;
+  }
+}
+/* Keep the toast and its text at full contrast as the stack moves. */
+[data-sonner-toaster] [data-sonner-toast],
+[data-sonner-toaster] [data-sonner-toast] > * {
+  transition-property: transform, height, box-shadow !important;
+}

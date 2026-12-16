@@ -19,8 +19,10 @@ from starlette.exceptions import HTTPException
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from ml.inference.intent import Predictor, load_model
+from rag.runtime import Runtime
+from rag.runtime import Unavailable as RagUnavailable
 
-from . import auth, staff, tickets
+from . import auth, knowledge, responses, staff, tickets
 from .analysis import SPEC, Analyzer, Unavailable
 from .models import Rule
 from .schemas import ErrorEnvelope
@@ -101,6 +103,7 @@ def create_app(
     secret: str | None = None,
     loader: Callable[[], Predictor] = load_model,
     timeout: float = 5,
+    rag: Runtime | None = None,
 ) -> FastAPI:
     secret = secret or os.environ.get("JWT_SECRET", "")
     if len(secret.encode()) < 32:
@@ -130,9 +133,11 @@ def create_app(
             )
             predictor = None
         app.state.analyzer = Analyzer(predictor, timeout)
+        app.state.rag = rag or Runtime.configured()
         try:
             yield
         finally:
+            app.state.rag.close()
             app.state.analyzer.close()
             if engine is None:
                 database.dispose()
@@ -166,13 +171,17 @@ def create_app(
     async def unavailable(request: Request, exc: Unavailable) -> JSONResponse:
         return error(503, "inference_unavailable")
 
+    @app.exception_handler(RagUnavailable)
+    async def rag_error(request: Request, exc: RagUnavailable) -> JSONResponse:
+        return error(503, str(exc))
+
     @app.get("/health")
     def health() -> dict:
         return {"status": "alive"}
 
     @app.get("/ready")
     def ready(request: Request, db: auth.DB) -> dict:
-        if db.scalar(text("SELECT version_num FROM alembic_version")) != "0001" or set(
+        if db.scalar(text("SELECT version_num FROM alembic_version")) != "0002" or set(
             db.scalars(select(Rule.intent))
         ) != set(SPEC["labels"]):
             raise HTTPException(503, "migration_required")
@@ -180,6 +189,12 @@ def create_app(
             raise Unavailable
         return {"status": "ready"}
 
-    for router in (auth.router, tickets.router, staff.router):
+    for router in (
+        auth.router,
+        tickets.router,
+        staff.router,
+        knowledge.router,
+        responses.router,
+    ):
         app.include_router(router, prefix="/api/v1")
     return app

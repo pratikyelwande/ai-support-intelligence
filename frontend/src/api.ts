@@ -25,7 +25,27 @@ export type Item = {
   analysis?: string;
   reason?: string | null;
 };
-export type Draft = { id: number; body: string; status: string };
+export type Hit = {
+  source: string;
+  title: string;
+  text: string;
+  score: number;
+};
+export type Answer = {
+  draft: string | null;
+  citation: string | null;
+  reason: string | null;
+  hits: Hit[];
+  latency_ms: number;
+  model: string;
+  index_id: string;
+};
+export type Draft = {
+  id: number;
+  body: string;
+  status: string;
+  evidence?: { citation: Hit; model: string; index_id: string } | null;
+};
 export type Ticket = Item & {
   description: string;
   messages: {
@@ -59,6 +79,22 @@ export const date = (value: string) =>
     minute: "2-digit",
   }).format(new Date(value));
 const errors: Record<string, string> = {
+  rag_unavailable:
+    "Policy search is unavailable. Check the local models or write a reply manually.",
+  rag_busy: "Another search or rebuild is running. Try again shortly.",
+  knowledge_changed:
+    "The library changed. Reload the latest version and try again.",
+  knowledge_limit:
+    "The library is too large. Shorten or deactivate policies before indexing.",
+  knowledge_not_empty: "Sample policies can only be added to an empty library.",
+  invalid_policy:
+    "Check the title and content. Split long paragraphs and remove control characters.",
+  knowledge_empty: "There are no active policies to search.",
+  reindex_required: "Ask an administrator to rebuild the policy index.",
+  draft_pending: "Approve or reject the existing policy draft first.",
+  already_answered: "The latest message is already a staff reply.",
+  draft_outdated:
+    "The conversation or policy has changed. Reject the outdated draft and review again.",
   invalid_credentials: "Check your email and password, then try again.",
   conflict:
     "There’s already a record for this request. Check the current details.",
@@ -205,7 +241,9 @@ export function useResource<T>(path: string, enabled = true) {
     queryFn: () => api<T>(path),
     enabled,
     refetchInterval:
-      path.startsWith("/tickets") || path.startsWith("/analytics")
+      path.startsWith("/tickets") ||
+      path.startsWith("/analytics") ||
+      path === "/knowledge/status"
         ? 30000
         : false,
   });

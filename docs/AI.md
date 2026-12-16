@@ -18,6 +18,9 @@ Track dataset and split versions, seeds, dependency versions, hyperparameters an
 - Human feedback: label corrections and response edits logged for offline review; no automatic retraining from unverified feedback.
 
 ## RAG
+
+See [Phase 6 local search and evaluation](RAG.md#offline-evaluation) for the implemented scope, decision rule and measured results. The design goals follow.
+
 Simulated, versioned policies for refunds, shipping, payments, returns, cancellation, account management and FAQs. Ingestion: validate supported files, extract text, clean, chunk with configurable overlap, attach doc/version/chunk IDs, embed with Sentence Transformers and build FAISS. Maintain a metadata map in PostgreSQL; atomically replace indexes and exclude inactive documents. Query: embed, retrieve top-k, apply validated relevance thresholds, construct a bounded prompt, call configurable LLM (Ollama locally or external API), return draft and cited chunk identifiers. Validate cited source IDs and review factual support; never equate similarity with correctness. Treat retrieved content as untrusted and keep policy constraints separate. Do not invent order status, promise refunds or perform account actions. Abstain when evidence is inadequate; require human approval by default. Add hybrid search/reranking only if measured benefit justifies it.
 
 Build a reviewed retrieval/answer test set with relevant policy IDs, reference answers, unanswerable queries and injection-like inputs. Evaluate recall@k, precision@k, MRR, correctness, faithfulness, citation accuracy, abstention and latency. Human review is the reference for a representative sample; LLM judging can supplement, not replace it.

@@ -20,6 +20,12 @@ neural = [
     "torch==2.8.0",
     "transformers==4.57.3",
 ]
+rag = [
+    "faiss-cpu==1.13.2",
+    "sentence-transformers==5.1.2",
+    "torch==2.8.0",
+    "transformers==4.57.3",
+]
 
 [dependency-groups]
 dev = [

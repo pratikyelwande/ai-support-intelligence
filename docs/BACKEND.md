@@ -1,6 +1,6 @@
 # Phase 5A · Support API
 
-Use [FastAPI's interactive API docs](http://127.0.0.1:8000/docs) after starting the service. The [OpenAPI schema](http://127.0.0.1:8000/openapi.json) describes the request and response fields. The [migration](../backend/alembic/versions/0001_ticket_workflow.py) defines the PostgreSQL schema. No external orders, payments, emails or LLM calls occur.
+Use [FastAPI's interactive API docs](http://127.0.0.1:8000/docs) after starting the service. The [OpenAPI schema](http://127.0.0.1:8000/openapi.json) describes the request and response fields. The [migration](../backend/alembic/versions/0001_ticket_workflow.py) defines the PostgreSQL schema. There is no live order, payment or email integration. [Phase 6](RAG.md) adds opt-in local language model calls and migration `0002`. Use the Phase 6 startup command to keep the policy dependencies installed when using the web app.
 
 ## Run locally
 
@@ -49,7 +49,7 @@ Use the `/api/v1` prefix. Send JSON and switch bearer tokens when changing roles
 2. Call `POST /tickets` with `{"subject":"Delivery","description":"Help me track my order"}`. Save the returned ID. An optional `Idempotency-Key` header is scoped to the customer. Replaying the same submission returns 200 and its current details. Reusing that key for a different submission returns 409.
 3. Log in as the administrator. Read `GET /tickets/{id}` and use its department ID in `POST /admin/agents` with the new agent's name, email and password. List teams using `GET /admin/departments`.
 4. Log in as that agent. Claim with `POST /tickets/{id}/assign` and `{"agent_id":<your numeric ID>}`. Inspect the prediction. Confirm or correct with `POST /tickets/{id}/review` and `{"intent":"track_order"}`. Review is recorded once, separately from the original prediction. A correction does not retrain the model or silently move the ticket.
-5. Call `POST /tickets/{id}/drafts` with `{"message":"Please check your shipping confirmation for a tracking link."}`. Approve with `POST /tickets/{id}/drafts/{draft_id}/approve`, optionally providing an edited message, or use `/reject`. Only approval writes a customer-visible staff message. Staff write these replies manually. Generated drafts are outside Phase 5A.
+5. Call `POST /tickets/{id}/drafts` with `{"message":"Please check your shipping confirmation for a tracking link."}`. Approve with `POST /tickets/{id}/drafts/{draft_id}/approve`, optionally providing an edited message, or use `/reject`. Only approval writes a customer-visible staff message. This route creates a manual draft. [Policy drafts](RAG.md#api) use the same approval endpoints.
 6. Call `POST /tickets/{id}/resolve` after reviewing the intent and all drafts. The latest message must be an approved staff reply. Switch back to the customer, read the ticket and submit `POST /tickets/{id}/feedback` with `{"rating":5,"comments":"Helpful"}`. One rating from 1 to 5 is accepted per resolved ticket.
 
 ### Permissions and state

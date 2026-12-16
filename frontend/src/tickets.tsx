@@ -35,6 +35,7 @@ import {
   type Department,
   type Draft,
 } from "./api";
+import { Source, Suggest } from "./evidence";
 import { Badge, Button, Empty, Failure, Loading, Modal, PageTitle } from "./ui";
 
 export function Queue({ user }: { user: User }) {
@@ -323,6 +324,16 @@ function ReviewDraft({ draft, run }: { draft: Draft; run: Action }) {
   const [message, set] = useState(draft.body);
   return (
     <div className="stack callout">
+      {draft.evidence && (
+        <>
+          <strong>Policy draft · {draft.evidence.model}</strong>
+          <p>
+            Check the policy and edit the reply before sending. The source is
+            visible only to staff.
+          </p>
+          <Source hit={draft.evidence.citation} selected />
+        </>
+      )}
       <label>
         Pending draft #{draft.id}
         <textarea
@@ -700,6 +711,12 @@ function TicketPage({ id, user }: { id: number; user: User }) {
                   t.drafts
                     ?.filter((d) => d.status === "pending")
                     .map((d) => <ReviewDraft key={d.id} draft={d} run={run} />)}
+                {staff &&
+                  t.status === "in_review" &&
+                  t.messages.at(-1)?.sender !== "staff" &&
+                  !t.drafts?.some(
+                    (d) => d.evidence && d.status === "pending",
+                  ) && <Suggest id={id} />}
                 {t.status !== "resolved" &&
                   (!staff || t.status === "in_review") && (
                     <ReplyForm run={run} staff={staff} />

@@ -22,6 +22,8 @@ import { Toaster, toast } from "sonner";
 import {
   ArrowRight,
   ChartNoAxesCombined,
+  BookOpen,
+  FlaskConical,
   Eye,
   EyeOff,
   LayoutDashboard,
@@ -49,6 +51,12 @@ import "@fontsource-variable/inter/index.css";
 import "@fontsource-variable/manrope/index.css";
 import "./style.css";
 
+const Library = lazy(() =>
+  import("./knowledge").then((mod) => ({ default: mod.Library })),
+);
+const Playground = lazy(() =>
+  import("./knowledge").then((mod) => ({ default: mod.Playground })),
+);
 const Queue = lazy(() =>
   import("./tickets").then((mod) => ({ default: mod.Queue })),
 );
@@ -295,8 +303,12 @@ function Workspace({ theme }: { theme: ReactNode }) {
       label: staff ? "Ticket queue" : "My tickets",
       icon: Ticket,
     },
+    ...(staff
+      ? [{ to: "/playground", label: "Playground", icon: FlaskConical }]
+      : []),
     ...(admin
       ? [
+          { to: "/knowledge", label: "Knowledge base", icon: BookOpen },
           {
             to: "/models",
             label: "Model evaluation",
@@ -360,6 +372,8 @@ function Workspace({ theme }: { theme: ReactNode }) {
               <Route path="/tickets" element={<Queue user={user} />} />
               <Route path="/tickets/:id" element={<Detail user={user} />} />
               {staff && <Route path="/dashboard" element={<Dashboard />} />}
+              {staff && <Route path="/playground" element={<Playground />} />}
+              {admin && <Route path="/knowledge" element={<Library />} />}
               {admin && <Route path="/models" element={<Models />} />}
               {admin && <Route path="/admin" element={<Admin />} />}
               <Route path="*" element={<Navigate replace to={links[0].to} />} />
@@ -390,7 +404,12 @@ function App() {
   );
   return (
     <>
-      <Toaster theme={dark ? "dark" : "light"} />
+      <Toaster
+        closeButton
+        position="top-right"
+        duration={2800}
+        theme={dark ? "dark" : "light"}
+      />
       {signedIn ? (
         <Workspace theme={theme} />
       ) : (

@@ -132,6 +132,7 @@ class Reply(View):
 class DraftView(View):
     id: int
     body: str
+    evidence: dict | None
     status: str
     author_id: int
     reviewer_id: int | None
