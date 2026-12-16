@@ -1,7 +1,7 @@
 # AI, data science and RAG specification
 
 ## Dataset and EDA
-Use https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset (approximately 27k examples and 27 intents; verify exact schema, counts, version and license). Inspect instruction, intent, category, response and other available fields. Use instruction text as classifier input; intent as target. Do not leak response or category into features. Record missing values, duplicates, text length, vocabulary, class distribution and template effects. Build reproducible ~70/15/15 train/validation/test splits with group-aware duplicate control and class balance where feasible. Fit vocabulary and TF-IDF only on training data. Keep the test split untouched until decisions are frozen; add manually reviewed realistic and out-of-domain examples.
+Use the [verified Bitext snapshot](DATASET.md) with 26,872 examples and 27 intents. Inspect instruction, intent, category, response and other available fields. Use instruction text as classifier input; intent as target. Do not leak response or category into features. Record missing values, duplicates, text length, vocabulary, class distribution and template effects. Build reproducible ~70/15/15 train/validation/test splits with group-aware duplicate control and class balance where feasible. Fit vocabulary and TF-IDF only on training data. Keep the test split untouched until decisions are frozen; add manually reviewed realistic and out-of-domain examples.
 
 ## Model development
 1. TF-IDF + Logistic Regression and 2. TF-IDF + Linear SVM: scikit-learn pipelines, training-fold CV, hyperparameter search, validation error analysis and versioned serialization. Calibrate SVM scores if used as probabilities.

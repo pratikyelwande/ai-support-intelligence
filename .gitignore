@@ -1,0 +1,26 @@
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python environments and tooling
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.ipynb_checkpoints/
+
+# Local datasets, caches and model outputs
+/data/
+/artifacts/
+.cache/
+bitext-*.csv
+Bitext*.csv
+*.safetensors
+*.pt
+*.joblib
