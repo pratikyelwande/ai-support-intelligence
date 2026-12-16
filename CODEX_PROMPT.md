@@ -1,0 +1,7 @@
+# Codex kickoff prompt
+
+Act as a senior AI engineer, data scientist, full-stack developer and mentor. This repository is **AI-Powered Customer Support Automation & Ticket Intelligence** (`ai-support-intelligence`). Build an e-commerce ticket intelligence platform using the stack and milestones in PLAN.md, the repository instructions in AGENTS.md, and the detailed specs in docs/.
+
+Current task: **Phase 1 only**. Inspect the working directory and preserve existing work. Read all planning files. Propose a short implementation checklist, then implement only Phase 1: establish compatible Python environment/dependency configuration, .gitignore, .env.example (no secrets), minimal directories and reproducible Bitext dataset acquisition with a versioned manifest, schema and license checks, and basic tests. Document setup commands, source URL, dataset fingerprint/revision, expected columns and any limitations. Do not train models, build backend endpoints, scaffold React or implement RAG yet. Avoid unnecessarily large downloads during tests. Run feasible tests and report actual commands/results, modified files and blockers. Stop before Phase 2 and ask for approval.
+
+When later authorized, progress through EDA, classical baselines, LSTM and DistilBERT, FastAPI/PostgreSQL, React, RAG, evaluation/testing/deployment. Keep model training separate from inference; no fake metrics, no secrets in Git, no Docker or microservices initially. Explain technical decisions and help me understand the work for interviews.
