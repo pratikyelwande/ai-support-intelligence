@@ -56,4 +56,4 @@ Use local PostgreSQL and a Python virtual environment during development; run Uv
 - Résumé bullets describing only completed features and real measured results.
 
 ## Decisions and limitations
-E-commerce, Bitext dataset, DistilBERT, FAISS and a modular monolith are initial choices, not fixed forever. Verify dataset licenses, labels and compute costs. Bitext is a synthetic/template-heavy dataset; external validity is limited. The sentiment, priority and business metrics require additional ground truth or explicit rules. This repository is a plan, not completed implementation.
+E-commerce, Bitext dataset, DistilBERT, FAISS and a modular monolith are initial choices, not fixed forever. Verify dataset licenses, labels and compute costs. Bitext is a synthetic/template-heavy dataset; external validity is limited. The sentiment, priority and business metrics require additional ground truth or explicit rules. See the [release report](docs/RELEASE.md) for implemented features, measured results and remaining limitations.

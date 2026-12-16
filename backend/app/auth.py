@@ -3,7 +3,9 @@
 import hashlib
 import secrets
 from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
+from threading import BoundedSemaphore
 from typing import Annotated
 
 import jwt
@@ -19,6 +21,20 @@ from .models import RefreshSession, User
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 hasher = PasswordHasher()
+# Bound the number of concurrent memory-intensive Argon2 operations per process.
+hash_slots = BoundedSemaphore(2)
+
+
+@contextmanager
+def hash_slot() -> Iterator[None]:
+    if not hash_slots.acquire(blocking=False):
+        raise HTTPException(503, "auth_busy", headers={"Retry-After": "2"})
+    try:
+        yield
+    finally:
+        hash_slots.release()
+
+
 ISSUER = "support-api-v1"
 
 
@@ -98,12 +114,14 @@ def create_user(
     role: str = "customer",
     department_id: int | None = None,
 ) -> User:
+    with hash_slot():
+        password_hash = hasher.hash(data.password.get_secret_value())
     user = User(
         email=data.email.lower(),
         name=data.name,
         role=role,
         department_id=department_id,
-        password_hash=hasher.hash(data.password.get_secret_value()),
+        password_hash=password_hash,
     )
     db.add(user)
     db.commit()
@@ -147,10 +165,11 @@ def register(data: s.Registration, db: DB) -> User:
 def login(data: s.Credentials, db: DB, request: Request) -> s.Tokens:
     user = db.scalar(select(User).where(User.email == data.email.lower()))
     try:
-        hasher.verify(
-            user.password_hash if user else request.app.state.dummy_hash,
-            data.password.get_secret_value(),
-        )
+        with hash_slot():
+            hasher.verify(
+                user.password_hash if user else request.app.state.dummy_hash,
+                data.password.get_secret_value(),
+            )
     except VerificationError:
         raise unauthorized() from None
     if user is None or not user.is_active:

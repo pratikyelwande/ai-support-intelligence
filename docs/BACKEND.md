@@ -39,7 +39,7 @@ uv run --locked --extra neural --env-file .env uvicorn backend.app.main:create_a
 
 The weights are excluded from Git. A fresh clone needs a trusted copy or a matching [Phase 4 training run](AI.md#phase-4-full-comparison). A retrained checkpoint can differ. Validate any replacement as a separate release with its own selection manifest. Preserve the frozen comparison and its original environment at commit `94848e1`. The backend adds dependencies to the lockfile.
 
-`GET /health` checks liveness. `GET /ready` checks the migration version, 27 routing rules and model availability. A missing or mismatched checkpoint gives 503 readiness. With a healthy database, submissions still persist and enter human triage. Fix the files, restart, check readiness, then have an administrator retry eligible tickets. A model timeout or overloaded worker also escalates the ticket. One inference can run per process with a five-second wait. A timeout leaves the slot occupied until the actual worker returns.
+`GET /health` checks process liveness. `GET /ready/core` checks database access, migration `0002` and the exact set of 27 routing labels. `GET /ready` also requires a loaded classifier. `GET /ready/rag` needs core readiness, a loaded policy pipeline and a current, nonempty index. The two optional checks are independent. Neither performs inference. Use the [release demo](RELEASE.md) to exercise predictions and citations. A missing or mismatched checkpoint gives 503 readiness. With a healthy database, submissions still persist and enter human triage. Fix the files, restart, check readiness, then have an administrator retry eligible tickets. A model timeout or overloaded worker also escalates the ticket. One inference can run per process with a five-second wait. A timeout leaves the slot occupied until the actual worker returns.
 
 ## Try the customer-to-agent workflow
 
@@ -74,7 +74,7 @@ High scores can still be wrong. In a manual check the pinned model labeled “Wh
 
 Passwords use Argon2id. Bearer access JWTs expire in 15 minutes and require an active server-side session. `POST /auth/refresh` accepts `refresh_token` in JSON, consumes the previous session and issues a new pair. Only a digest of the random seven-day refresh token is stored. `POST /auth/logout` revokes the current pair. No cookies or cross-origin access are enabled. Requests are limited to 32 KiB. Errors use `{"error":{"code":"..."}}`. Logs contain a request ID, route template, status and duration. Keep Uvicorn access logging off to avoid recording query strings.
 
-This is a local development service. Before public use, configure HTTPS, ingress rate limits, database backups, data retention and secret management. Use a non-superuser runtime role with limited database grants.
+Application responses include `X-Request-ID` and `Cache-Control: no-store`. Unexpected failures return `internal_error` and log only the exception type with the request ID. Each process permits two simultaneous Argon2 operations. A busy password worker returns 503 `auth_busy` with `Retry-After: 2`. The [Linux demo configuration](OPERATIONS.md) also applies rate limits at the HTTPS proxy and keeps all probes on loopback.
 
 ## Verification
 

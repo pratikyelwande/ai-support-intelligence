@@ -24,7 +24,7 @@ from rag.runtime import Unavailable as RagUnavailable
 
 from . import auth, knowledge, responses, staff, tickets
 from .analysis import SPEC, Analyzer, Unavailable
-from .models import Rule
+from .models import Chunk, Rule
 from .schemas import ErrorEnvelope
 
 logger = logging.getLogger("uvicorn.error")
@@ -48,15 +48,20 @@ class RequestGuard:
         started = perf_counter()
         request_id = uuid4().hex
         status = 500
+        started_response = False
 
         async def respond(message: Message) -> None:
-            nonlocal status
+            nonlocal status, started_response
             if message["type"] == "http.response.start":
+                started_response = True
                 status = message["status"]
                 message["headers"].extend(
                     [
                         (b"x-request-id", request_id.encode()),
                         (b"cache-control", b"no-store"),
+                        (b"x-content-type-options", b"nosniff"),
+                        (b"referrer-policy", b"no-referrer"),
+                        (b"x-frame-options", b"DENY"),
                     ]
                 )
             await send(message)
@@ -83,6 +88,20 @@ class RequestGuard:
                 return {"type": "http.request", "body": bytes(body), "more_body": False}
 
             await self.app(scope, replay, respond)
+        except Exception as exc:  # noqa: BLE001 - outer ASGI error boundary
+            # Framework tracebacks can include input, URLs and database details.
+            logger.error(
+                json.dumps(
+                    {
+                        "event": "request_failed",
+                        "id": request_id,
+                        "kind": type(exc).__name__,
+                    }
+                )
+            )
+            if started_response:
+                raise RuntimeError("Response interrupted") from None
+            await error(500, "internal_error")(scope, receive, respond)
         finally:
             logger.info(
                 json.dumps(
@@ -101,7 +120,7 @@ def create_app(
     *,
     engine: Engine | None = None,
     secret: str | None = None,
-    loader: Callable[[], Predictor] = load_model,
+    loader: Callable[[], Predictor | None] = load_model,
     timeout: float = 5,
     rag: Runtime | None = None,
 ) -> FastAPI:
@@ -148,7 +167,7 @@ def create_app(
         lifespan=lifecycle,
         responses={
             code: {"model": ErrorEnvelope}
-            for code in (401, 403, 404, 409, 413, 422, 503)
+            for code in (401, 403, 404, 409, 413, 422, 500, 503)
         },
     )
     app.add_middleware(RequestGuard)
@@ -179,12 +198,28 @@ def create_app(
     def health() -> dict:
         return {"status": "alive"}
 
-    @app.get("/ready")
-    def ready(request: Request, db: auth.DB) -> dict:
+    @app.get("/ready/core")
+    def core(db: auth.DB) -> dict:
         if db.scalar(text("SELECT version_num FROM alembic_version")) != "0002" or set(
             db.scalars(select(Rule.intent))
         ) != set(SPEC["labels"]):
             raise HTTPException(503, "migration_required")
+        return {"status": "ready"}
+
+    @app.get("/ready/rag")
+    def policies(request: Request, db: auth.DB) -> dict:
+        core(db)
+        if (
+            request.app.state.rag.pipeline is None
+            or not knowledge.fresh(knowledge.state(db))
+            or db.scalar(select(Chunk.document_id).limit(1)) is None
+        ):
+            raise HTTPException(503, "rag_unavailable")
+        return {"status": "ready"}
+
+    @app.get("/ready")
+    def ready(request: Request, db: auth.DB) -> dict:
+        core(db)
         if request.app.state.analyzer.predict is None:
             raise Unavailable
         return {"status": "ready"}

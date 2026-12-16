@@ -2,7 +2,9 @@
 
 An e-commerce support app with [React](docs/WEB.md), [FastAPI and PostgreSQL](docs/BACKEND.md), intent classification and human-reviewed replies.
 
-**Phase 6 adds [local policy search and cited drafts](docs/RAG.md).** Administrators maintain versioned policies and rebuild the FAISS index. Agents can test a question, review the passages and edit, reject or approve a draft. A local language model selects a passage to quote. A customer sees a reply only after staff approval.
+**Phase 7 includes a [repeatable release check](docs/RELEASE.md) and a [Linux deployment guide](docs/OPERATIONS.md).** The compiled app and API have been tested together over local HTTPS. A clean checkout supports the full manual ticket workflow.
+
+With [local policy search](docs/RAG.md) enabled, staff can prepare cited drafts. Administrators maintain versioned policies and rebuild the FAISS index. Agents can test a question, review the passages and edit, reject or approve a draft. A local language model selects a passage to quote. A customer sees a reply only after staff approval.
 
 ## Run the app on your PC
 
@@ -10,10 +12,10 @@ Install Git, [uv](https://docs.astral.sh/uv/), Node.js 22.12 or newer with npm, 
 
 ### Terminal 1 · API
 
-The Phase 6 branch includes the backend and frontend. Start with the base app, then [enable the optional local models](docs/RAG.md#enable-local-search). If you already have a Phase 5 checkout, [update it in place](docs/RAG.md#upgrade-from-phase-5).
+This branch includes the backend and frontend. Start with the base app, then [enable the optional local models](docs/RAG.md#enable-local-search). If you already have a Phase 5 or 6 checkout, [update it in place](docs/RELEASE.md#upgrade-an-existing-checkout).
 
 ```sh
-git clone --branch phase-6-rag https://github.com/pratikyelwande/ai-support-intelligence.git
+git clone --branch phase-7-reliability https://github.com/pratikyelwande/ai-support-intelligence.git
 cd ai-support-intelligence
 uv run --no-project --python 3.12 python scripts/init_env.py
 uv sync --locked --python 3.12
@@ -55,6 +57,8 @@ uv run --locked python scripts/acquire_bitext.py
 Default tests run offline after dependency installation. The last command downloads the pinned CSV if absent or verifies the local copy. See the [Bitext acquisition guide](docs/DATASET.md) for license terms and verification results. Keep raw data out of Git.
 
 ## Start here
+- [Phase 7 test results, demo commands, latency and limitations](docs/RELEASE.md)
+- [Linux service, HTTPS, backups and rollback](docs/OPERATIONS.md)
 - [Phase 6 policy setup, search and evaluation](docs/RAG.md)
 - [Use and test the React application](docs/WEB.md)
 - [Run the API and verify the ticket workflow](docs/BACKEND.md)
@@ -67,7 +71,3 @@ Default tests run offline after dependency installation. The last command downlo
 - [Frontend specification](docs/FRONTEND.md)
 - [AI training and evaluation](docs/AI.md)
 - [Codex kickoff prompt](CODEX_PROMPT.md)
-
-Planned stack includes Python, scikit-learn, PyTorch, Hugging Face Transformers, Sentence Transformers, FAISS, FastAPI, PostgreSQL, SQLAlchemy, React, TypeScript, Vite, Tailwind CSS, shadcn/ui and Recharts. The design supports a local or API-based LLM and Linux deployment without Docker or microservices initially.
-
-The roadmap covers reproducible baselines, deep learning, transformer fine-tuning, RAG, model evaluation, tested APIs and a working UI. Use measured results only in a résumé. The project title does not guarantee ATS acceptance.

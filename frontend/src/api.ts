@@ -79,6 +79,10 @@ export const date = (value: string) =>
     minute: "2-digit",
   }).format(new Date(value));
 const errors: Record<string, string> = {
+  auth_busy: "Sign-in is busy. Wait a few seconds and try again.",
+  rate_limited: "Too many requests. Wait a moment before trying again.",
+  internal_error:
+    "The service could not finish this request. Check your changes before retrying.",
   rag_unavailable:
     "Policy search is unavailable. Check the local models or write a reply manually.",
   rag_busy: "Another search or rebuild is running. Try again shortly.",

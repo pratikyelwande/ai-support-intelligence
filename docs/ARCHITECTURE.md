@@ -37,7 +37,7 @@ Customer: own tickets, messages and feedback. Agent: authorized/assigned tickets
 | POST | /ai/playground, /ai/respond | Staff preview or private ticket draft |
 | GET | /analytics/overview, /analytics/tickets | Aggregated stats |
 | GET | /models, /models/{id}/metrics, /evaluation/results | Model reports |
-| GET | /health, /ready (root) | Liveness/readiness |
+| GET | /health, /ready/core, /ready, /ready/rag (root) | [Process, database, classifier and policy readiness](OPERATIONS.md#check-the-running-service) |
 
 Add admin user/department/routing endpoints as needed; maintain consistent route names and publish OpenAPI. /ai/respond returns a draft, not a sent customer message. Restrict model metadata and internal AI endpoints by role.
 

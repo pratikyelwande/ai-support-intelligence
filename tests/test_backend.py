@@ -649,3 +649,71 @@ def test_missing_migration_and_stale_recovery(client, engine):
     migrate(engine, "base")
     assert client.get("/health").status_code == 200
     assert client.get("/ready").status_code == 503
+
+
+def test_probe_profiles_and_security_headers(client):
+    assert client.get("/ready/core").status_code == 200
+    assert client.get("/ready/rag").status_code == 503
+    client.app.state.analyzer.predict = None
+    assert client.get("/ready/core").status_code == 200
+    assert client.get("/ready").status_code == 503
+    requests = [
+        client.get("/health"),
+        client.get(API + "/tickets", headers={"Origin": "https://example.net"}),
+        client.post(API + "/tickets", content=b"A" * 32769),
+    ]
+    assert [r.status_code for r in requests] == [200, 401, 413]
+    for req in requests:
+        assert req.headers["cache-control"] == "no-store"
+        assert req.headers["x-content-type-options"] == "nosniff"
+        assert req.headers["x-frame-options"] == "DENY"
+        assert req.headers["referrer-policy"] == "no-referrer"
+        assert "access-control-allow-origin" not in req.headers
+    assert len({r.headers["x-request-id"] for r in requests}) == 3
+
+
+def test_auth_capacity_is_released(client):
+    from backend.app.auth import hash_slot
+
+    with hash_slot(), hash_slot():
+        res = client.post(API + "/auth/register", json=details("limited"))
+        assert res.status_code == 503 and res.headers["retry-after"] == "2"
+        assert res.json()["error"]["code"] == "auth_busy"
+    signup(client, "limited")
+
+
+def test_internal_error_is_redacted(client, caplog):
+    import logging
+
+    @client.app.get("/simulated-failure")
+    def fail():
+        raise RuntimeError("private internal detail")
+
+    with caplog.at_level(logging.INFO, logger="uvicorn.error"):
+        response = client.get(
+            "/simulated-failure?value=private-query",
+            headers={"Authorization": "Bearer private-auth"},
+        )
+    assert response.status_code == 500
+    assert response.json() == {"error": {"code": "internal_error"}}
+    assert response.headers["x-request-id"] in caplog.text
+    for value in ("private internal detail", "private-query", "private-auth"):
+        assert value not in caplog.text + response.text
+
+
+def test_required_token_claims(client):
+    import jwt
+
+    token = signup(client, "missing")["Authorization"].split()[1]
+    key = client.app.state.secret
+    claims = jwt.decode(token, key, algorithms=["HS256"], audience="support")
+    for field in ["exp", "iat", "sub", "sid"]:
+        stripped = jwt.encode(
+            {k: v for k, v in claims.items() if k != field}, key, algorithm="HS256"
+        )
+        assert (
+            client.get(
+                API + "/auth/me", headers={"Authorization": "Bearer " + stripped}
+            ).status_code
+            == 401
+        )

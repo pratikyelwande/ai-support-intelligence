@@ -1,0 +1,65 @@
+name: Release checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg:///support_test
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "1"
+      HF_HUB_OFFLINE: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Install the locked base application
+        run: |
+          python -m pip install uv==0.13.9
+          uv sync --locked --python 3.12
+          uv pip check
+          npm ci --prefix frontend --no-audit
+      - name: Lint and format
+        run: |
+          uvx ruff@0.17.7 check backend ml rag scripts tests
+          uvx ruff@0.17.7 format --check backend ml rag scripts tests
+          cd frontend
+          npx --no-install prettier --check src tests vite.config.ts playwright.config.ts index.html package.json tsconfig.json
+      - name: Create runner-local PostgreSQL database
+        run: |
+          sudo systemctl start postgresql
+          sudo -u postgres createuser --no-superuser --no-createdb --no-createrole "$(id -un)"
+          sudo -u postgres createdb --owner="$(id -un)" support_test
+      - name: Run offline Python tests with PostgreSQL
+        run: uv run --locked --offline pytest -q -rs --tb=short
+      - name: Test and compile React
+        working-directory: frontend
+        run: |
+          npm test
+          npm run build
+          npx --no-install playwright install --with-deps chromium
+      - name: Rehearse ticket approval with the compiled app
+        run: uv run --locked --offline python -m scripts.release_demo --mode manual --browser
+      - name: Audit locked dependencies
+        run: |
+          uv audit --locked
+          npm audit --prefix frontend --audit-level=high

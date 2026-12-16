@@ -17,14 +17,14 @@ dependencies = [
 
 [project.optional-dependencies]
 neural = [
-    "torch==2.8.0",
-    "transformers==4.57.3",
+    "torch==2.15.0",
+    "transformers==5.27.1",
 ]
 rag = [
     "faiss-cpu==1.13.2",
-    "sentence-transformers==5.1.2",
-    "torch==2.8.0",
-    "transformers==4.57.3",
+    "sentence-transformers==6.3.0",
+    "torch==2.15.0",
+    "transformers==5.27.1",
 ]
 
 [dependency-groups]

@@ -100,6 +100,8 @@ Both CPU smoke runs saved and reloaded checkpoints. Validation loss fell from 3.
 
 ## Phase 4 full comparison
 
+The results below describe the original training environment at `94848e1`. Phase 7 updates the CPU dependencies and uses the Transformers bidirectional mask helper and the complete final block before selecting CLS. The equivalence test still compares the cached path with standard inference. The [release check](RELEASE.md) used the existing checkpoint without retraining, changing thresholds or rescoring the holdout.
+
 Use the CPU setup and pinned files above. The following commands document the v1 run. The evaluator creates immutable-by-default reports and refuses to overwrite them. For a separate experiment assign new report paths and version the decision before any new holdout use.
 
 ```sh
