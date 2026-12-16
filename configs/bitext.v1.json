@@ -1,0 +1,22 @@
+{
+  "manifest_version": 1,
+  "source": "https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+  "columns": [
+    "flags",
+    "instruction",
+    "category",
+    "intent",
+    "response"
+  ],
+  "expected_intents": 27,
+  "snapshot": {
+    "revision": "430d1a89bd93bd1fa23c16f29dd53e73f0087443",
+    "license": "cdla-sharing-1.0",
+    "filename": "Bitext_Sample_Customer_Support_Training_Dataset_27K_responses-v11.csv",
+    "sha256": "6f81102b0100b97b8468eb04368033a23206bf1fde9d53500d5806ec1001a434",
+    "counts": {
+      "rows": 26872,
+      "intents": 27
+    }
+  }
+}
