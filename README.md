@@ -1,34 +1,108 @@
 # AI-Powered Customer Support Automation & Ticket Intelligence
 
-An e-commerce support app with [React](docs/WEB.md), [FastAPI and PostgreSQL](docs/BACKEND.md), intent classification and human-reviewed replies.
+This project simulates an e-commerce support desk. Customers submit tickets and track replies. Agents review requests, draft answers and resolve cases. Administrators manage teams, routing rules and store policies.
 
-**Phase 7 includes a [repeatable release check](docs/RELEASE.md) and a [Linux deployment guide](docs/OPERATIONS.md).** The compiled app and API have been tested together over local HTTPS. A clean checkout supports the full manual ticket workflow.
+**You can run the entire ticket workflow on a CPU with no model downloads, training data or paid API key.** Two optional features help agents decide where a request belongs and what to say. A human must approve every reply. The app has no access to live orders, payments or customer accounts at a real store.
 
-With [local policy search](docs/RAG.md) enabled, staff can prepare cited drafts. Administrators maintain versioned policies and rebuild the FAISS index. Agents can test a question, review the passages and edit, reject or approve a draft. A local language model selects a passage to quote. A customer sees a reply only after staff approval.
+[Local setup](#run-the-app-on-your-pc) · [Try a ticket](#try-a-ticket) · [Optional AI features](#optional-ai-features) · [Troubleshooting](#troubleshooting) · [Tests](#tests-and-verification)
+
+## How it works
+
+```mermaid
+flowchart TD
+    C[Customer submits a ticket] --> S[FastAPI saves it in PostgreSQL]
+    S --> I{Classifier available?}
+    I -->|No| M[Support queue]
+    I -->|Yes| P[Predict intent and apply routing rules]
+    P -->|Needs manual review| M
+    P -->|Mapped intent| D[Department queue]
+    M --> A[Agent claims ticket and reviews intent]
+    D --> A
+    A --> W[Write a reply]
+    A --> R[Search policies for a cited draft]
+    R -->|No suitable passage| W
+    R -->|Passage found| H[Review private draft]
+    W --> H
+    H -->|Revise or reject| W
+    H -->|Approve and send| V[Customer sees reply]
+    V --> F[Agent resolves ticket and customer can rate it]
+```
+
+The React and TypeScript frontend sends requests to `/api/v1`. During development, Vite proxies them to one FastAPI application. The API checks who can access each ticket and stores users, tickets, messages, reviews, policy versions and feedback in PostgreSQL. Alembic manages schema changes.
+
+- **Triage** starts after the ticket is saved. When available, a fine-tuned DistilBERT model predicts one of 27 intents from the description. The API sends low-confidence predictions (below 0.70), truncated inputs and disabled routes to Support. Sensitive requests can trigger escalation. Agents check the prediction before confirming it.
+- **Policy search** uses retrieval-augmented generation (RAG). MiniLM represents policy passages as vectors. FAISS finds similar passages, and a local language model selects one to quote or declines to suggest an answer. Staff can inspect the citation and edit the draft. A changed source or new message can invalidate a draft.
+- **Reporting** separates live ticket activity from offline model results. **Overview** summarizes tickets the signed-in user can see. **Model evaluation** displays stored experiment reports even when the classifier is offline.
 
 ## Run the app on your PC
 
-Install Git, [uv](https://docs.astral.sh/uv/), Node.js 22.12 or newer with npm, and PostgreSQL. Start PostgreSQL and create an empty database named `support` in pgAdmin or run `createdb support`. Your database user needs permission to create tables. The commands below work in PowerShell or a Unix shell. uv can install Python 3.12.
+### Prerequisites
 
-### Terminal 1 · API
+| Tool | What you need |
+| --- | --- |
+| [Git](https://git-scm.com/downloads) | Clone the repository. |
+| [uv](https://docs.astral.sh/uv/getting-started/installation/) | Manage the Python environment. uv can install Python 3.12 for you. |
+| [Node.js](https://nodejs.org/) and npm | Use Node 24 to match the tested release environment, or 22.12 or newer. |
+| [PostgreSQL](https://www.postgresql.org/download/) | Version 16 was tested. Start the server and have a database role that can create tables in the application database. |
+| Web browser | Use separate profiles or a private window to test different users. |
 
-This branch includes the backend and frontend. Start with the base app, then [enable the optional local models](docs/RAG.md#enable-local-search). If you already have a Phase 5 or 6 checkout, [update it in place](docs/RELEASE.md#upgrade-an-existing-checkout).
+The first install needs internet access. Check your tools in a terminal. If you use pgAdmin instead of the PostgreSQL command-line tools, you can skip the last check.
 
 ```sh
-git clone --branch phase-7-reliability https://github.com/pratikyelwande/ai-support-intelligence.git
+git --version
+uv --version
+node --version
+npm --version
+psql --version
+```
+
+### 1. Clone the repository
+
+```sh
+git clone https://github.com/pratikyelwande/ai-support-intelligence.git
 cd ai-support-intelligence
+```
+
+If you already have a checkout, start in the directory containing `pyproject.toml`. The commands below work in PowerShell or a Unix shell.
+
+### 2. Create the local database
+
+In pgAdmin, create an empty database named `support` and set your application role as its owner. Alternatively, if your local role has permission to create databases, run the following command, replacing `your_role` with its name.
+
+```sh
+createdb -h localhost -p 5432 -U your_role support
+```
+
+On Unix with same-user peer authentication, use `createdb support`. Keep an existing application database if you are upgrading. Back it up before applying migrations.
+
+### 3. Configure the backend
+
+```sh
 uv run --no-project --python 3.12 python scripts/init_env.py
 uv sync --locked --python 3.12
+```
+
+Enter the **PostgreSQL** username and password when prompted. Leave the username blank only for Unix peer authentication. The helper creates a private `.env` beside `pyproject.toml` from [.env.example](.env.example). It preserves any existing file.
+
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Connects to `support` on `localhost:5432` with password authentication, or a local socket for peer authentication. Edit this if your connection differs. |
+| `JWT_SECRET` | Random signing key generated by the helper. Keep it stable across restarts. |
+| `RAG_PROVIDER` | Leave unset for manual replies. Set to `local` when enabling policy search. |
+
+Keep `.env` private and out of Git. The frontend needs no secrets. Each backend command loads the file explicitly. Existing shell variables take precedence.
+
+### 4. Prepare the database and start the API in terminal 1
+
+```sh
 uv run --locked --env-file .env alembic upgrade head
 uv run --locked --env-file .env python -m backend.create_admin
 uv run --locked --env-file .env uvicorn backend.app.main:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
-**Your private file is `ai-support-intelligence/.env`**, beside `pyproject.toml`. The helper prompts for the local PostgreSQL username and password, writes `DATABASE_URL` and generates a new `JWT_SECRET`. Leave the username blank only for Unix peer authentication. The default host and port for password authentication are `localhost` and `5432`. Edit the file if necessary. Only the blank [template](.env.example) is tracked. Restrict access to your account. Never share this file or put credentials in the frontend. Each backend command loads it with `--env-file .env`. Shell variables take precedence.
+The migration creates the schema and initial routing data. The administrator command prompts for a name, email and password for your first **web app account**. Run it once. Leave the server running and open [core readiness](http://127.0.0.1:8000/ready/core). Expect HTTP 200. You can also explore the [interactive API docs](http://127.0.0.1:8000/docs).
 
-Create your administrator once using the interactive prompts. Keep the API running. On later starts, run just the last command from the project root. Apply new migrations after updates.
-
-### Terminal 2 · Web app
+### 5. Start the web app in terminal 2
 
 Start in the `ai-support-intelligence` folder.
 
@@ -40,23 +114,90 @@ npm run dev
 
 Open [the app](http://127.0.0.1:5173) and sign in as the administrator or create a customer account. The frontend needs no `.env`. Use `npm run dev` on subsequent starts and repeat `npm ci` after dependency changes.
 
-**A fresh clone runs with manual triage.** Policy search works independently of ticket classification once enabled. Git excludes the dataset, database, trained checkpoint and tokenizer. Without the model, tickets go to Support and `/ready` returns 503. You can still [test the full manual workflow](docs/WEB.md#try-a-ticket). To enable automatic predictions, follow [the model restoration and neural startup instructions](docs/BACKEND.md#model-files-and-readiness). No training is required to use the web app.
+To stop the servers, press Ctrl+C in each terminal. On later starts, make sure PostgreSQL is running, repeat the Uvicorn command from step 4 and run `npm run dev` from `frontend/`. After pulling updates, sync dependencies and apply pending migrations before starting the API.
 
-## Phase 1 quick start
+## Try a ticket
 
-Run from the repository root with Python 3.12 and [uv](https://docs.astral.sh/uv/). The download script uses the Python standard library. The lockfile pins pytest and its dependencies for development.
+Use synthetic details for this walkthrough.
+
+1. **Customer** — Register in a separate browser profile. Open **My tickets → New ticket**, enter a subject and use “Help me track my order” as the description.
+2. **Administrator** — Open **Ticket queue** and check the department. Expect **Support** on a fresh install or **Orders** with the verified classifier and default routing. In **Team & routing**, create an agent in that department.
+3. **Agent** — Sign in, find the ticket and choose **Assign to me**. Select or confirm **Track order**. Check carefully because the review is recorded once.
+4. **Agent** — Write a reply and choose **Save draft**. Refresh the customer view to verify the draft is private. Choose **Approve & send**, then **Resolve ticket**.
+5. **Customer** — Check that the approved reply appears and submit a rating.
+
+## Optional AI features
+
+Stop the API before switching modes. Run the commands from the repository root and keep the corresponding `--extra` flag on later launches. The API loads models at startup and never trains them during requests.
+
+### Automatic ticket classification
+
+Restore the trusted checkpoint at `artifacts/neural/v1/full/distilbert/best.pt` and the pinned tokenizer and configuration files under `.cache/distil/`. These files are excluded from Git. See [required files and checksum](docs/BACKEND.md#model-files-and-readiness). Installing dependencies alone cannot enable classification.
 
 ```sh
-# In Codex Cloud, use a writable cache and the system certificate store.
-export UV_CACHE_DIR="$PWD/.cache/uv" UV_SYSTEM_CERTS=true
-uv sync --locked --python 3.12
-uv run --locked pytest -q
-uv run --locked python scripts/acquire_bitext.py
+uv sync --locked --extra neural --python 3.12
+uv run --locked --extra neural --env-file .env uvicorn backend.app.main:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
-Default tests run offline after dependency installation. The last command downloads the pinned CSV if absent or verifies the local copy. See the [Bitext acquisition guide](docs/DATASET.md) for license terms and verification results. Keep raw data out of Git.
+### Cited policy drafts
 
-## Start here
+This works with or without the classifier. Set `RAG_PROVIDER=local` in the root `.env`. The `rag` extra includes the neural dependencies, so use this launch command for both features together.
+
+```sh
+uv sync --locked --python 3.12 --extra rag
+uv run --locked --extra rag python -m rag.model_files
+uv run --locked --extra rag --env-file .env uvicorn backend.app.main:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+The download utility verifies about 347 MiB of model files under `.cache/rag/`. As administrator, open **Knowledge base → Add example policies → Rebuild index** in an empty library. Rebuild after policy changes. Try “Help me track my order” in **Playground**, then choose **Draft from policies** on a claimed ticket. See the [policy search guide](docs/RAG.md) for source review and evaluation.
+
+## Troubleshooting
+
+| Check | Expected result or next step |
+| --- | --- |
+| [Health](http://127.0.0.1:8000/health) | HTTP 200 means the API process is running. If unreachable, check terminal 1 and port 8000. |
+| [Core readiness](http://127.0.0.1:8000/ready/core) | HTTP 200 means the database, migration and routing checks passed. For a failure, check PostgreSQL, `DATABASE_URL`, schema permissions and step 4 migrations. |
+| [Classifier readiness](http://127.0.0.1:8000/ready) | **HTTP 503 is expected on a fresh clone.** If core readiness passes, manual tickets still work. For predictions, check the trusted files and launch flags. |
+| [Policy readiness](http://127.0.0.1:8000/ready/rag) | HTTP 503 until the pipeline is loaded and the index is current and nonempty. Check the provider, downloads and index rebuild. |
+| Sign-in fails | Use the web account created in step 4. Confirm the API is running and open the Vite URL on port 5173. |
+
+## Tests and verification
+
+Run from the repository root after installing dependencies.
+
+```sh
+uv run --locked pytest -q -rs --tb=short
+npm test --prefix frontend
+npm run build --prefix frontend
+```
+
+Some integration tests skip without an isolated test database or local model files. Use a dedicated `TEST_DATABASE_URL` for database tests. See [backend verification](docs/BACKEND.md#verification) and [release checks](docs/RELEASE.md) for opt-in tests, browser setup and recorded results.
+
+## Dataset and training
+
+This offline workflow is independent of the web app. Review the [Bitext license and acquisition notes](docs/DATASET.md) before downloading or redistributing data.
+
+```sh
+uv run --locked python scripts/acquire_bitext.py
+uv run --locked python -m scripts.prepare_bitext
+```
+
+The first command downloads or verifies the pinned CSV. Preparation groups similar requests before splitting to reduce leakage. The [split audit](docs/SPLIT_REPORT.md) documents the partitions. The [training guide](docs/AI.md) covers TF-IDF baselines, LSTM and DistilBERT experiments, validation-based selection and final holdout evaluation. A newly trained checkpoint may differ from the trusted release.
+
+## Repository map
+
+| Path | Contents |
+| --- | --- |
+| [backend/](backend/) | FastAPI application, authentication, routing, migrations and administrator CLI |
+| [frontend/](frontend/) | React UI, Vite configuration and browser tests |
+| [ml/](ml/) | Separate training, evaluation and inference modules |
+| [rag/](rag/) | Policy retrieval, model manifests and offline evaluation |
+| [scripts/](scripts/) | Environment setup, dataset preparation and release checks |
+| [tests/](tests/) | Python unit and integration tests |
+| [deploy/](deploy/) | Linux deployment configuration |
+
+## Further reading
+
 - [Phase 7 test results, demo commands, latency and limitations](docs/RELEASE.md)
 - [Linux service, HTTPS, backups and rollback](docs/OPERATIONS.md)
 - [Phase 6 policy setup, search and evaluation](docs/RAG.md)
