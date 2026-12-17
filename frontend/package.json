@@ -1,5 +1,6 @@
 {
   "name": "support-intelligence",
+  "description": "React interface for submitting support tickets, reviewing replies and managing store policies.",
   "private": true,
   "type": "module",
   "scripts": {

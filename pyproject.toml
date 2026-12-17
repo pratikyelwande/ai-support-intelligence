@@ -1,6 +1,8 @@
 [project]
 name = "ai-support-intelligence"
 version = "0.1.0"
+description = "E-commerce support desk with optional ticket classification and human-reviewed replies grounded in store policies."
+readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "alembic==1.20.1",
